@@ -84,6 +84,7 @@ Saved in `tmp_frames/phase1d_qa/`:
 
 ## 6. Known Limitations
 
+- **Runtime video Git integration (Resolved in Phase 1D.1):** Added a narrowly scoped exception in root `.gitignore` (`!frontend/public/assets/kitchen/optimized/kitchen-fire-loop.mp4`) so the approved `2.72 MB` H.264 runtime clip is tracked for deployment while all reference videos and raw masters remain ignored.
 - **`ffmpeg` unavailable locally:** Retained the approved `1280×720` H.264 clip (`2.72 MB`) cleanly at `optimized/kitchen-fire-loop.mp4` without re-encoding a separate `540p` mobile split.
 - **No screen recording binary:** Live motion verified via sequential headless Edge CDP captures and `requestAnimationFrame` FPS telemetry rather than a captured `.mp4`.
 - **Provisional pricing & discovery-only CTAs:** Combo prices and ratings are provisional demonstration content; clicking a combo shows an honest preview toast (ordering/booking submission belongs to later phases).

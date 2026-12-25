@@ -49,6 +49,7 @@ _frames/
 tmp_frames/
 extracted_frames/
 *.mp4
+!frontend/public/assets/kitchen/optimized/kitchen-fire-loop.mp4
 *.mov
 *.avi
 *.mkv
