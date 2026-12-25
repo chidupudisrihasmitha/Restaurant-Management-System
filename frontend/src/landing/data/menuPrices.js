@@ -60,6 +60,18 @@ export const BEVERAGE_PRICES = Object.freeze({
   'signature-mocktail': 140,
 });
 
+/** Phase 1F signature non-alcoholic mocktails & coolers (INR, demonstration values). */
+export const SIGNATURE_BEVERAGE_PRICES = Object.freeze({
+  'drink-01-saffron': 140,
+  'drink-02-mango': 130,
+  'drink-03-jamun': 120,
+  'drink-04-mojito': 110,
+  'drink-05-rose': 130,
+  'drink-06-blue': 120,
+  'drink-07-kokum': 110,
+  'drink-08-lemonade': 90,
+});
+
 export function getDishPrice(id) {
   return DISH_PRICES[id] ?? 0;
 }

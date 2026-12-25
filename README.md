@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Phase 1E Complete — Awaiting Manual Visual Approval for Phase 1F.**  
-> Splash loader, floating navigation, interactive rotating dining table hero (8 Indian signature dishes, dish focus, 14 spice sprites), **Set Your Own Table** (20 real Indian dishes, centralized affordable Hyderabad-comparable pricing via `menuPrices.js`), **Phase 1D** (Category Strip, lazy-loaded Kitchen fire video, 4 combos, 9 expanding dining strips), and **Phase 1E** (CSS 3D Scroll-Driven Menu Book with embossed burgundy cover, dynamic paper stacks & `120.0 FPS` flip scrub, plus the 4-zone Inline Booking Preview Card synced live to `dineverse_preorder_v1`) are live on `develop`. Remaining landing sections, auth, 3D scene, SQLite, and ADS modules remain planned.
+> **Current Status:** **Phase 1F Complete — Awaiting Manual Visual Approval for Phase 1G.**  
+> Splash loader, floating navigation, interactive rotating dining table hero, **Set Your Own Table** (20 real Indian dishes, centralized affordable pricing via `menuPrices.js`), **Phase 1D** (Category Strip, lazy-loaded Kitchen fire video, 4 combos, 9 expanding dining strips), **Phase 1E** (CSS 3D Scroll-Driven Menu Book + 4-zone Inline Booking Preview Card), and **Phase 1F** (Elastic SVG Jelly Ribbon, 3D Beverage Theatre with 8 mocktails at `94.0 FPS`, Sunburst Offers Slider with 4 verified bundles, and `EVERY NIGHT HAS A MOOD.` marquee at `118.9 FPS`) are live on `develop`. Phase 1G (Fire & Steam + Footer), auth, 3D scene, SQLite, and ADS modules remain planned.
 
 ---
 

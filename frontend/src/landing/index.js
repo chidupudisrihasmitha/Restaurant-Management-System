@@ -7,6 +7,7 @@ import './styles/kitchen.css';
 import './styles/diningStrips.css';
 import './styles/menuBook.css';
 import './styles/bookingPreview.css';
+import './styles/phase1f.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,6 +22,10 @@ import { createKitchenSections } from './components/kitchenSection.js';
 import { createDiningStripsSection } from './components/diningStrips.js';
 import { createMenuBookSection } from './components/menuBookSection.js';
 import { createBookingPreviewSection } from './components/bookingPreviewSection.js';
+import { createJellyRibbon } from './components/jellyRibbon.js';
+import { createBeverageReelSection } from './components/beverageReelSection.js';
+import { createOffersSliderSection } from './components/offersSliderSection.js';
+import { createNightMoodsSection } from './components/nightMoodsSection.js';
 import { createHeroController } from './animations/heroController.js';
 import { runHeroEntrance } from './animations/heroEntrance.js';
 
@@ -81,6 +86,12 @@ export function initLandingModule(mountEl) {
     onScrollToTable: () => scrollToElement(buildTable.section),
     onToast: showToast,
   });
+  const jellyRibbon = createJellyRibbon();
+  const beverageReel = createBeverageReelSection();
+  const offersSlider = createOffersSliderSection({
+    onExploreMenu: () => scrollToElement(menuBook.section),
+  });
+  const nightMoods = createNightMoodsSection();
 
   mountEl.innerHTML = '';
   mountEl.append(
@@ -94,6 +105,10 @@ export function initLandingModule(mountEl) {
     diningStrips.section,
     menuBook.section,
     bookingPreview.section,
+    jellyRibbon.el,
+    beverageReel.section,
+    offersSlider.section,
+    nightMoods.section,
     toast,
     splash.el
   );
@@ -147,7 +162,7 @@ export function initLandingModule(mountEl) {
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1E',
+    phase: '1F',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],
@@ -224,6 +239,38 @@ export function initLandingModule(mountEl) {
     },
   };
 
+  window.__DINEVERSE_1F__ = {
+    reel: {
+      getCount: () => beverageReel.getCardCount(),
+      getActiveIndex: () => beverageReel.getActiveIndex(),
+      scrollTo: () => {
+        const y = beverageReel.section.getBoundingClientRect().top + window.scrollY;
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      },
+    },
+    offers: {
+      goTo: (idx) => offersSlider.goTo(idx),
+      getActiveIndex: () => offersSlider.getActiveIndex(),
+      getCount: () => offersSlider.getSlideCount(),
+      scrollTo: () => {
+        const y = offersSlider.section.getBoundingClientRect().top + window.scrollY;
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      },
+    },
+    moods: {
+      setOpen: (idx) => nightMoods.setOpen(idx),
+      getOpenIndex: () => nightMoods.getOpenIndex(),
+      getCount: () => nightMoods.getCardCount(),
+      scrollTo: () => {
+        const y = nightMoods.section.getBoundingClientRect().top + window.scrollY;
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      },
+    },
+  };
+
   return function destroyLandingModule() {
     disposed = true;
     if (toastTimer) window.clearTimeout(toastTimer);
@@ -236,6 +283,10 @@ export function initLandingModule(mountEl) {
     diningStrips.destroy();
     menuBook.destroy();
     bookingPreview.destroy();
+    jellyRibbon.destroy();
+    beverageReel.destroy();
+    offersSlider.destroy();
+    nightMoods.destroy();
     splash.destroy();
     nav.destroy();
     hero.destroy();
@@ -246,5 +297,6 @@ export function initLandingModule(mountEl) {
     delete window.__DINEVERSE_STRIPS__;
     delete window.__DINEVERSE_BOOK__;
     delete window.__DINEVERSE_BOOKING__;
+    delete window.__DINEVERSE_1F__;
   };
 }

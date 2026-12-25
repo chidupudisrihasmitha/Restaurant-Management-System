@@ -1,0 +1,824 @@
+/* Phase 1F — Elastic SVG Jelly Ribbon, 3D Beverage Theatre, Offers Slider & Night Mood Marquee */
+
+/* ==================== SECTION B: ELASTIC SVG JELLY RIBBON ==================== */
+.dv-ribbon {
+  position: relative;
+  width: 100%;
+  height: clamp(92px, 11vw, 138px);
+  overflow: hidden;
+  background: #ffffff;
+  z-index: 4;
+  touch-action: pan-y;
+}
+
+.dv-ribbon__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dv-ribbon__text {
+  font-family: var(--dv-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  fill: #fdf5e8;
+  text-transform: uppercase;
+}
+
+/* ==================== SECTION A: CINEMATIC 3D BEVERAGE THEATRE ==================== */
+.dv-reel {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.dv-reel__aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.dv-reel__pin {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(78px, 9.5vh, 102px) 0 clamp(26px, 3.5vh, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dv-reel__headline-wrap {
+  position: relative;
+  z-index: 1;
+  padding: 0 clamp(20px, 4.6vw, 72px);
+  margin-bottom: clamp(-36px, -4vh, -18px);
+  pointer-events: none;
+}
+
+.dv-reel__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--dv-font-heading);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a91c3f;
+  margin-bottom: 6px;
+}
+
+.dv-reel__eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: #f9c21f;
+}
+
+.dv-reel__headline {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.4vw, 6.2rem);
+  line-height: 0.90;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #a91c3f;
+  white-space: nowrap;
+}
+
+.dv-reel__prefix {
+  display: inline-block;
+  color: #a91c3f;
+  transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-reel__prefix--swap {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.dv-reel__suffix {
+  color: #d91c40;
+}
+
+.dv-reel__viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 36px clamp(20px, 4.6vw, 72px) 28px;
+  perspective: 1800px;
+}
+
+.dv-reel__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.8vw, 44px);
+  width: max-content;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.dv-drink-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(256px, 21vw, 342px);
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-drink-card__tilt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #14080a;
+  box-shadow: 0 24px 52px rgba(24, 10, 8, 0.22);
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+}
+
+.dv-drink-card:hover .dv-drink-card__tilt,
+.dv-drink-card--active .dv-drink-card__tilt {
+  box-shadow: 0 32px 68px rgba(24, 10, 8, 0.30);
+}
+
+.dv-drink-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-drink-card:hover .dv-drink-card__img,
+.dv-drink-card--active .dv-drink-card__img {
+  transform: scale(1);
+}
+
+.dv-drink-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 4, 6, 0.04) 0%, rgba(10, 4, 6, 0.14) 56%, rgba(10, 4, 6, 0.88) 100%);
+  pointer-events: none;
+}
+
+.dv-drink-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 245, 224, 0.16) 46%, transparent 66%);
+  transform: translateX(-110%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-drink-card:hover .dv-drink-card__sheen {
+  transform: translateX(115%);
+}
+
+/* Signature oversized red-orange index overlapping top-right corner */
+.dv-drink-card__index {
+  position: absolute;
+  top: -28px;
+  right: 12px;
+  z-index: 6;
+  font-family: var(--dv-font-display);
+  font-size: clamp(3rem, 4.2vw, 4.3rem);
+  line-height: 0.9;
+  color: #e83b1c;
+  text-shadow: 0 4px 16px rgba(42, 10, 6, 0.24);
+  pointer-events: none;
+}
+
+.dv-drink-card__info {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+}
+
+.dv-drink-card__name {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(1.38rem, 1.8vw, 1.82rem);
+  line-height: 0.98;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dv-drink-card__meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dv-drink-card__note {
+  font-size: 0.68rem;
+  color: rgba(248, 236, 224, 0.84);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dv-drink-card__price {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f9c21f;
+  color: #1f0e06;
+  font-family: var(--dv-font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dv-reel__progress-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(20px, 4.6vw, 72px);
+}
+
+.dv-reel__progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f6ede4;
+  border: 1px solid #e4d5c8;
+  font-family: var(--dv-font-heading);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #a91c3f;
+}
+
+.dv-reel__bar {
+  width: 96px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(169, 28, 63, 0.18);
+  overflow: hidden;
+}
+
+.dv-reel__bar-fill {
+  height: 100%;
+  width: 100%;
+  background: #a91c3f;
+  transform-origin: left center;
+  transform: scaleX(0.125);
+  will-change: transform;
+}
+
+/* ==================== SECTION C: CINEMATIC OFFERS SLIDER ==================== */
+.dv-offers {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(56px, 7vh, 88px) clamp(16px, 5.4vw, 96px);
+  overflow-x: clip;
+}
+
+.dv-offers__shell {
+  position: relative;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.dv-offers__card {
+  position: relative;
+  min-height: clamp(390px, 46vw, 480px);
+  border-radius: 28px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  padding: clamp(28px, 4vw, 54px) clamp(28px, 4.4vw, 60px);
+  gap: clamp(20px, 3vw, 40px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 26px, transparent 26px, transparent 52px),
+    repeating-conic-gradient(from 0deg at 72% 50%, rgba(255, 204, 128, 0.06) 0deg 12deg, transparent 12deg 24deg),
+    radial-gradient(circle at 72% 50%, #9f1b38 0%, #6e0e23 58%, #470715 100%);
+  color: #ffffff;
+  box-shadow: 0 28px 64px rgba(48, 8, 18, 0.24);
+}
+
+.dv-offers__copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dv-offers__brand {
+  font-family: var(--dv-font-heading);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(249, 215, 126, 0.9);
+}
+
+.dv-offers__eyebrow {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  color: #f9c21f;
+  margin-top: 4px;
+}
+
+.dv-offers__title {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.1vw, 4.7rem);
+  line-height: 0.90;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dv-offers__title span {
+  display: block;
+  color: #f9c21f;
+}
+
+.dv-offers__ribbon {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--dv-font-heading);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.dv-offers__bundle {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: rgba(252, 238, 226, 0.88);
+  max-width: 380px;
+}
+
+.dv-offers__pricing {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dv-offers__old {
+  font-size: 0.92rem;
+  color: rgba(255, 226, 212, 0.56);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.dv-offers__price {
+  font-family: var(--dv-font-display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: #f9c21f;
+  font-variant-numeric: tabular-nums;
+}
+
+.dv-offers__cta {
+  margin-top: 10px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  background: #f9c21f;
+  color: #1f0e06;
+  font-family: var(--dv-font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.16s ease;
+}
+
+.dv-offers__cta:hover { background: #ffd147; transform: translateY(-2px); }
+
+/* Right orbital dish composition */
+.dv-offers__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+}
+
+.dv-offers__orbit {
+  position: absolute;
+  width: clamp(240px, 28vw, 356px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(249, 215, 126, 0.36);
+  pointer-events: none;
+  animation: dvOrbitSpin 32s linear infinite;
+}
+
+@keyframes dvOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.dv-offers__plate {
+  position: relative;
+  z-index: 2;
+  width: clamp(220px, 24vw, 316px);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(14, 4, 6, 0.56));
+  will-change: transform, opacity;
+}
+
+.dv-offers__sprite {
+  position: absolute;
+  width: clamp(44px, 4.6vw, 68px);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dv-offers__sprite--0 { top: 4%; left: 10%; }
+.dv-offers__sprite--1 { bottom: 6%; left: 6%; }
+.dv-offers__sprite--2 { bottom: 10%; right: 6%; }
+
+.dv-offers__badge {
+  position: absolute;
+  top: 4%;
+  right: 2%;
+  z-index: 5;
+  width: clamp(90px, 8.6vw, 118px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: rgba(58, 6, 18, 0.88);
+  border: 2px dashed #f9c21f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  transform: rotate(8deg);
+}
+
+.dv-offers__badge-top {
+  font-family: var(--dv-font-heading);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255, 240, 224, 0.9);
+}
+
+.dv-offers__badge-pct {
+  font-family: var(--dv-font-display);
+  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+  color: #f9c21f;
+  margin: 2px 0;
+}
+
+.dv-offers__badge-save {
+  font-family: var(--dv-font-heading);
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Arrow controls */
+.dv-offers__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: #6e0e23;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(24, 6, 10, 0.22);
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.dv-offers__arrow:hover { background: #f9c21f; transform: translateY(-50%) scale(1.06); }
+.dv-offers__arrow--prev { left: -22px; }
+.dv-offers__arrow--next { right: -22px; }
+
+.dv-offers__controls {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.dv-offers__dots { display: inline-flex; align-items: center; gap: 8px; }
+
+.dv-offers__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #e2c8cf;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.dv-offers__dot--active { width: 30px; background: #a91c3f; }
+
+.dv-mini-toggle {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d9cbc2;
+  background: #ffffff;
+  color: #5a382c;
+  font-family: var(--dv-font-heading);
+  font-size: 0.60rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ==================== SECTION D: EVERY NIGHT HAS A MOOD MARQUEE ==================== */
+.dv-moods {
+  position: relative;
+  width: calc(100% - clamp(20px, 4vw, 64px));
+  max-width: 1760px;
+  margin: clamp(32px, 5vh, 64px) auto clamp(48px, 6vh, 80px);
+  padding: clamp(44px, 6vh, 68px) 0 clamp(54px, 7vh, 80px);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 224, 180, 0.08) 0%, transparent 45%),
+    linear-gradient(155deg, #b0183a 0%, #8e112e 60%, #6f0b23 100%);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.dv-moods__head {
+  padding: 0 clamp(24px, 4.4vw, 68px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(28px, 4vh, 42px);
+}
+
+.dv-moods__titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.dv-moods__eyebrow {
+  font-family: var(--dv-font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f9c21f;
+}
+
+.dv-moods__title {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dv-moods__toggle {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 220, 0.36);
+  background: rgba(24, 4, 10, 0.28);
+  color: #ffffff;
+  font-family: var(--dv-font-heading);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dv-moods__viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0 36px;
+}
+
+.dv-moods__track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(18px, 2vw, 28px);
+  width: max-content;
+  animation: dvMoodMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.dv-moods__track--paused {
+  animation-play-state: paused;
+}
+
+@keyframes dvMoodMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.dv-mood-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(260px, 21vw, 336px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1f1410;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 20px 44px rgba(32, 4, 12, 0.28);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+}
+
+.dv-mood-card:hover,
+.dv-mood-card--open {
+  transform: rotate(0deg) translateY(-10px) !important;
+  box-shadow: 0 30px 60px rgba(24, 4, 10, 0.38);
+  z-index: 5;
+}
+
+.dv-mood-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1c0c10;
+}
+
+.dv-mood-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.dv-mood-card:hover .dv-mood-card__media img,
+.dv-mood-card--open .dv-mood-card__media img {
+  transform: scale(1.06);
+}
+
+.dv-mood-card__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #f9c21f;
+  color: #1f0e06;
+  font-family: var(--dv-font-heading);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dv-mood-card__bar {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dv-mood-card__title {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-size: 1.48rem;
+  line-height: 1;
+  color: #a91c3f;
+  text-transform: uppercase;
+}
+
+.dv-mood-card__arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fae8ec;
+  color: #a91c3f;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.dv-mood-card:hover .dv-mood-card__arrow,
+.dv-mood-card--open .dv-mood-card__arrow {
+  background: #a91c3f;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.dv-mood-card__drawer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  border-top: 1px solid transparent;
+  transition: max-height 0.36s ease, padding 0.36s ease, border-color 0.3s ease;
+}
+
+.dv-mood-card--open .dv-mood-card__drawer {
+  max-height: 120px;
+  padding: 10px 16px 16px;
+  border-top-color: #f0e6e2;
+}
+
+.dv-mood-card__when {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--dv-font-heading);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c7066;
+  margin-bottom: 4px;
+}
+
+.dv-mood-card__desc {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: #4b3830;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 980px) {
+  .dv-offers__card { grid-template-columns: 1fr; text-align: center; }
+  .dv-offers__copy { align-items: center; }
+  .dv-offers__arrow--prev { left: 8px; }
+  .dv-offers__arrow--next { right: 8px; }
+}
+
+@media (max-width: 780px) {
+  .dv-reel__pin { min-height: auto; padding: 64px 0 38px; }
+  .dv-reel__headline-wrap { margin-bottom: 10px; }
+  .dv-reel__headline { font-size: clamp(2.1rem, 10vw, 2.85rem); white-space: normal; }
+  .dv-reel__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .dv-reel__viewport::-webkit-scrollbar { display: none; }
+  .dv-drink-card { width: 74vw; max-width: 300px; scroll-snap-align: center; }
+  .dv-reel__progress-wrap { justify-content: center; margin-top: 8px; }
+  .dv-offers__card { padding: 28px 20px; border-radius: 22px; }
+  .dv-moods { width: calc(100% - 20px); border-radius: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-offers__orbit,
+  .dv-moods__track { animation: none !important; }
+  .dv-moods__viewport { overflow-x: auto; }
+}
