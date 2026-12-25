@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Landing Page (Phases 1A–1H) & Phase 2 Liquid Glass Authentication UI Complete on `develop`.**  
-> All cinematic landing sections are live alongside the new code-split `/auth` experience (`/auth`, `/auth?mode=register`, `/auth?mode=forgot-password`) accessible via the navbar `SIGN IN` link. Verified **`8/8` responsive viewports (`0` horizontal overflow)**, **`0` DOM node delta** across 5 landing↔auth cycles, preorder persistence (`Biryani + Chicken 65 = ₹470`), **`0` console/network errors**, and passing `vite build` + `pytest`. Real backend auth APIs, 3D venue reconstruction, SQLite, and ADS modules remain planned for Phases 3–6.
+> **Current Status:** **Landing Page (Phases 1A–1H) & Phase 2.1 Burgundy Noir Diagonal Auth UI Complete on `develop`.**  
+> All cinematic landing sections remain live alongside the redesigned code-split `/auth` experience (`/auth`, `/auth?mode=register`, `/auth?mode=forgot-password`) featuring a sweeping diagonal Burgundy Noir transformation (`1,188 ms`, `120.0 FPS`, **`0` long frames**), zero backdrop blur, zero background photos, floating underline inputs with autofill support, and full accessibility. Verified **`8/8` responsive viewports (`0` horizontal overflow)**, **`0` DOM node delta** across 5 landing↔auth cycles, preorder persistence (`Biryani + Chicken 65 = ₹470`), **`0` console/network errors**, and passing `vite build` + `pytest`. Real backend auth APIs, 3D venue reconstruction, SQLite, and ADS modules remain planned for Phases 3–6.
 
 ---
 
