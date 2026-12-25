@@ -8,6 +8,7 @@ import './styles/diningStrips.css';
 import './styles/menuBook.css';
 import './styles/bookingPreview.css';
 import './styles/phase1f.css';
+import './styles/phase1g.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -26,6 +27,8 @@ import { createJellyRibbon } from './components/jellyRibbon.js';
 import { createBeverageReelSection } from './components/beverageReelSection.js';
 import { createOffersSliderSection } from './components/offersSliderSection.js';
 import { createNightMoodsSection } from './components/nightMoodsSection.js';
+import { createFireSteamSection } from './components/fireSteamSection.js';
+import { createFooterSection } from './components/footerSection.js';
 import { createHeroController } from './animations/heroController.js';
 import { runHeroEntrance } from './animations/heroEntrance.js';
 
@@ -92,6 +95,25 @@ export function initLandingModule(mountEl) {
     onExploreMenu: () => scrollToElement(menuBook.section),
   });
   const nightMoods = createNightMoodsSection();
+  const fireSteam = createFireSteamSection({
+    onBookTable: () => scrollToElement(bookingPreview.section),
+    onExploreVenue: () => showToast('Interactive 3D venue exploration is planned for a future phase.'),
+  });
+  const footer = createFooterSection({
+    onNavigate: (targetId) => {
+      if (targetId === 'hero') {
+        if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(targetId);
+      if (el) scrollToElement(el);
+    },
+    onBackToTop: () => {
+      if (lenis) lenis.scrollTo(0, { duration: 1.05 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+  });
 
   mountEl.innerHTML = '';
   mountEl.append(
@@ -109,6 +131,8 @@ export function initLandingModule(mountEl) {
     beverageReel.section,
     offersSlider.section,
     nightMoods.section,
+    fireSteam.el,
+    footer.el,
     toast,
     splash.el
   );
@@ -162,7 +186,7 @@ export function initLandingModule(mountEl) {
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1F',
+    phase: '1G',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],
@@ -271,6 +295,13 @@ export function initLandingModule(mountEl) {
     },
   };
 
+  window.__DINEVERSE_1G__ = {
+    setSplit: (pct) => fireSteam.setSplit(pct),
+    getSplit: () => fireSteam.getSplit(),
+    getVideoState: () => fireSteam.getVideoState(),
+    toggleVideo: () => fireSteam.toggleVideo(),
+  };
+
   return function destroyLandingModule() {
     disposed = true;
     if (toastTimer) window.clearTimeout(toastTimer);
@@ -287,6 +318,8 @@ export function initLandingModule(mountEl) {
     beverageReel.destroy();
     offersSlider.destroy();
     nightMoods.destroy();
+    fireSteam.destroy();
+    footer.destroy();
     splash.destroy();
     nav.destroy();
     hero.destroy();
@@ -298,5 +331,6 @@ export function initLandingModule(mountEl) {
     delete window.__DINEVERSE_BOOK__;
     delete window.__DINEVERSE_BOOKING__;
     delete window.__DINEVERSE_1F__;
+    delete window.__DINEVERSE_1G__;
   };
 }

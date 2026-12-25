@@ -1,0 +1,525 @@
+/* Phase 1G — Outlined Marquees, Cinematic Fire & Steam Split-Video Theatre & Premium Footer */
+
+/* ==================== OUTLINED TYPOGRAPHY MARQUEES ==================== */
+.dv-fs-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(10px, 1.4vh, 18px) 0;
+  background: #ffffff;
+  user-select: none;
+}
+
+.dv-fs-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: dvFsLeft 34s linear infinite;
+  will-change: transform;
+}
+
+.dv-fs-marquee--reverse .dv-fs-marquee__track {
+  animation-name: dvFsRight;
+  animation-duration: 38s;
+}
+
+.dv-fs-marquee--paused .dv-fs-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes dvFsLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes dvFsRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.dv-fs-marquee__text {
+  font-family: var(--dv-font-display);
+  font-size: clamp(3.4rem, 7.6vw, 7.2rem);
+  line-height: 0.90;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(169, 28, 63, 0.34);
+}
+
+.dv-fs-marquee__text--accent {
+  color: rgba(169, 28, 63, 0.14);
+  -webkit-text-stroke: 1.5px rgba(169, 28, 63, 0.56);
+}
+
+/* ==================== FIRE & STEAM SPLIT-VIDEO THEATRE ==================== */
+.dv-fs {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: 0 clamp(14px, 5.2vw, 92px);
+  overflow-x: clip;
+}
+
+.dv-fs__stage {
+  --split: 50%;
+  position: relative;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 8.4;
+  min-height: 440px;
+  max-height: 760px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0d0706;
+  box-shadow:
+    0 32px 72px rgba(28, 8, 6, 0.28),
+    inset 0 0 0 1px rgba(249, 194, 31, 0.18);
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.dv-fs__stage:focus-visible {
+  outline: 3px solid #f9c21f;
+  outline-offset: 4px;
+}
+
+.dv-fs__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dv-fs__layer--fire {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  will-change: clip-path;
+}
+
+.dv-fs__layer--steam {
+  z-index: 1;
+}
+
+.dv-fs__poster,
+.dv-fs__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.dv-fs__video {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.dv-fs__video--ready {
+  opacity: 1;
+}
+
+.dv-fs__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 4, 4, 0.62) 0%, rgba(10, 4, 4, 0.08) 38%, rgba(10, 4, 4, 0.12) 64%, rgba(10, 4, 4, 0.72) 100%);
+}
+
+/* Vertical golden divider line */
+.dv-fs__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  z-index: 6;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 244, 212, 0.35) 0%, rgba(255, 244, 212, 0.96) 50%, rgba(255, 244, 212, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* 3D Antique-Brass Metallic Tactile Drag Handle */
+.dv-fs__handle {
+  position: absolute;
+  top: 50%;
+  left: var(--split);
+  z-index: 7;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 32% 28%, #fff1be 0%, #e0b043 44%, #9c6a12 88%, #6d4608 100%);
+  border: 2px solid rgba(255, 248, 224, 0.82);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    inset 0 2px 4px rgba(255, 250, 230, 0.72),
+    inset 0 -3px 6px rgba(68, 42, 4, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #261404;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.dv-fs__stage:hover .dv-fs__handle,
+.dv-fs__stage--dragging .dv-fs__handle {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.56),
+    0 0 0 6px rgba(249, 194, 31, 0.22),
+    inset 0 2px 4px rgba(255, 250, 230, 0.84);
+}
+
+/* Overlays */
+.dv-fs__top {
+  position: absolute;
+  top: clamp(22px, 3.6vw, 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+  width: min(90%, 560px);
+  pointer-events: none;
+}
+
+.dv-fs__heading {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.dv-fs__heading span {
+  display: block;
+  color: #f9c21f;
+}
+
+.dv-fs__sub {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: rgba(250, 240, 228, 0.9);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--dv-font-heading);
+  font-weight: 700;
+}
+
+.dv-fs__cta {
+  margin-top: 14px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #f9c21f;
+  color: #1f0e06;
+  font-family: var(--dv-font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+  transition: background-color 0.2s ease, transform 0.16s ease;
+}
+
+.dv-fs__cta:hover { background: #ffd147; transform: translateY(-2px); }
+
+/* Top-right 3D venue preview card */
+.dv-fs__venue-card {
+  position: absolute;
+  top: clamp(18px, 2.8vw, 32px);
+  right: clamp(18px, 2.8vw, 32px);
+  z-index: 6;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(18, 8, 6, 0.68);
+  border: 1px solid rgba(255, 232, 198, 0.22);
+  color: #ffffff;
+  max-width: 210px;
+}
+
+.dv-fs__venue-eyebrow {
+  font-family: var(--dv-font-heading);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #f9c21f;
+  text-transform: uppercase;
+}
+
+.dv-fs__venue-title {
+  margin: 4px 0 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dv-fs__venue-btn {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffffff;
+  color: #1f0e06;
+  font-family: var(--dv-font-heading);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Top-left accessible video pause/play button */
+.dv-fs__toggle {
+  position: absolute;
+  top: clamp(18px, 2.8vw, 32px);
+  left: clamp(18px, 2.8vw, 32px);
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 220, 0.34);
+  background: rgba(16, 6, 6, 0.62);
+  color: #ffffff;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Bottom side labels */
+.dv-fs__label {
+  position: absolute;
+  bottom: clamp(18px, 3vw, 34px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dv-fs__label--fire { left: clamp(20px, 3.2vw, 40px); }
+.dv-fs__label--steam { right: clamp(20px, 3.2vw, 40px); text-align: right; }
+
+.dv-fs__label-idx {
+  font-family: var(--dv-font-heading);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #f9c21f;
+}
+
+.dv-fs__label-word {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  line-height: 0.90;
+  text-transform: uppercase;
+}
+
+.dv-fs__label--fire .dv-fs__label-word {
+  color: #f9b841;
+  text-shadow: 0 4px 20px rgba(212, 72, 12, 0.56);
+}
+
+.dv-fs__label--steam .dv-fs__label-word {
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(255, 255, 255, 0.38);
+}
+
+.dv-fs__label-cap {
+  margin: 4px 0 0;
+  font-family: var(--dv-font-heading);
+  font-size: 0.60rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 240, 228, 0.86);
+}
+
+/* ==================== PREMIUM ANIMATED DINEVERSE FOOTER ==================== */
+.dv-footer {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(169, 28, 63, 0.42) 0%, transparent 48%),
+    linear-gradient(180deg, #5d0b20 0%, #340611 52%, #150207 100%);
+  color: #f6ede6;
+  padding: clamp(56px, 7.5vh, 96px) clamp(20px, 5.4vw, 96px) clamp(28px, 3.6vh, 42px);
+  overflow: hidden;
+}
+
+.dv-footer__inner {
+  max-width: 1620px;
+  margin: 0 auto;
+}
+
+.dv-footer__top {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.35fr) repeat(3, minmax(0, 0.85fr));
+  gap: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(36px, 5vh, 56px);
+  border-bottom: 1px solid rgba(249, 194, 31, 0.22);
+}
+
+.dv-footer__tagline {
+  margin: 14px 0 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  line-height: 0.98;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.dv-footer__tagline span {
+  display: block;
+  color: #f9c21f;
+}
+
+.dv-footer__col-title {
+  margin: 0 0 14px;
+  font-family: var(--dv-font-heading);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f9c21f;
+}
+
+.dv-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dv-footer__link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: rgba(246, 236, 226, 0.84);
+  font-family: var(--dv-font-body);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dv-footer__link:hover {
+  color: #f9c21f;
+  transform: translateX(4px);
+}
+
+.dv-footer__note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: rgba(240, 226, 214, 0.72);
+}
+
+/* Oversized DINEVERSE 3D Wordmark */
+.dv-footer__wordmark-wrap {
+  padding: clamp(28px, 4vh, 52px) 0 clamp(22px, 3vh, 36px);
+  overflow: hidden;
+  text-align: center;
+}
+
+.dv-footer__wordmark {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(4.2rem, 15.8vw, 16.5rem);
+  line-height: 0.82;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff0b8 0%, #f0c24b 48%, #8f6012 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(10, 2, 4, 0.52));
+  will-change: transform, opacity;
+}
+
+.dv-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(249, 194, 31, 0.16);
+  font-size: 0.78rem;
+  color: rgba(240, 224, 210, 0.70);
+}
+
+.dv-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 194, 31, 0.45);
+  background: rgba(249, 194, 31, 0.10);
+  color: #f9c21f;
+  font-family: var(--dv-font-heading);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.dv-footer__top-btn:hover {
+  background: #f9c21f;
+  color: #1f0e06;
+  transform: translateY(-2px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1020px) {
+  .dv-fs__venue-card { display: none; }
+  .dv-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .dv-fs { padding: 0 12px; }
+  .dv-fs__stage { aspect-ratio: 4 / 5; min-height: 430px; border-radius: 22px; }
+  .dv-fs__handle { width: 50px; height: 50px; }
+  .dv-fs__top { top: 62px; width: 92%; }
+  .dv-fs__heading { font-size: 1.85rem; }
+  .dv-fs__sub { font-size: 0.70rem; }
+  .dv-fs__toggle { top: 14px; left: 14px; width: 34px; height: 34px; }
+  .dv-fs__cta { height: 38px; padding: 0 18px; }
+  .dv-fs__label-word { font-size: 2.2rem; }
+  .dv-footer__top { grid-template-columns: 1fr; gap: 24px; }
+  .dv-footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-fs-marquee__track { animation: none !important; }
+  .dv-fs__video { transition: none; }
+}
