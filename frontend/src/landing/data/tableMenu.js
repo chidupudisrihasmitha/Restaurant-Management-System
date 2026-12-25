@@ -1,4 +1,5 @@
 import { HERO_DISHES } from './heroDishes.js';
+import { DISH_PRICES } from './menuPrices.js';
 
 /**
  * Complete 20-dish DineVerse menu inventory across 5 balanced categories:
@@ -36,13 +37,13 @@ const heroEntry = (id, category) => {
   };
 };
 
-const tableEntry = (stem, category, name, shortName, description, price, dietary) => ({
+const tableEntry = (stem, category, name, shortName, description, dietary) => ({
   id: stem,
   category,
   name,
   shortName,
   description,
-  price,
+  price: DISH_PRICES[stem],
   dietary,
   imageSm: `/assets/tables/optimized/dishes/${stem}-sm.webp`,
   imageLg: `/assets/tables/optimized/dishes/${stem}.webp`,
@@ -60,7 +61,6 @@ export const TABLE_MENU = Object.freeze([
     'Crispy Vegetable Samosa',
     'Vegetable samosa',
     'Flaky golden pastry filled with spiced potato and peas, served with mint and tamarind chutneys.',
-    295,
     'veg'
   ),
   tableEntry(
@@ -69,7 +69,6 @@ export const TABLE_MENU = Object.freeze([
     'Garlic Chilli Gobi',
     'Garlic chilli gobi',
     'Crisp cauliflower florets glazed in smoky roasted garlic-chilli sauce with toasted sesame and spring onion.',
-    365,
     'veg'
   ),
 
@@ -81,7 +80,6 @@ export const TABLE_MENU = Object.freeze([
     'Malai Chicken Tikka',
     'Malai chicken tikka',
     'Creamy cardamom-marinated chicken char-roasted over live coals with slivered almonds and lime.',
-    565,
     'non-veg'
   ),
   tableEntry(
@@ -90,7 +88,6 @@ export const TABLE_MENU = Object.freeze([
     'Lamb Seekh Kebab',
     'Lamb seekh kebab',
     'Hand-minced spiced lamb skewers brushed with ghee, served with mint leaves and red onion rings.',
-    645,
     'non-veg'
   ),
   tableEntry(
@@ -99,7 +96,6 @@ export const TABLE_MENU = Object.freeze([
     'Garlic Butter Naan',
     'Garlic butter naan',
     'Blistered tandoor-baked flatbread brushed with cultured ghee, roasted minced garlic and coriander.',
-    145,
     'veg'
   ),
   tableEntry(
@@ -108,7 +104,6 @@ export const TABLE_MENU = Object.freeze([
     'Tandoori Roti',
     'Tandoori roti',
     'Crisp whole-wheat flatbread fired in the clay tandoor with a light brush of warm melted ghee.',
-    95,
     'veg'
   ),
 
@@ -125,7 +120,6 @@ export const TABLE_MENU = Object.freeze([
     'Jeera Basmati Rice',
     'Jeera basmati rice',
     'Fluffy aged basmati steamed with roasted whole cumin seeds, golden ghee and fresh coriander.',
-    285,
     'veg'
   ),
   tableEntry(
@@ -134,7 +128,6 @@ export const TABLE_MENU = Object.freeze([
     'Subz Veg Pulao',
     'Subz veg pulao',
     'Fragrant saffron basmati tossed with garden vegetables, cashews, whole spices and crisp shallots.',
-    395,
     'veg'
   ),
 
@@ -146,7 +139,6 @@ export const TABLE_MENU = Object.freeze([
     'Saffron Rasmalai',
     'Saffron rasmalai',
     'Soft poached cottage cheese medallions steeped in chilled cardamom-saffron milk with pistachios.',
-    365,
     'veg'
   ),
   tableEntry(
@@ -155,7 +147,6 @@ export const TABLE_MENU = Object.freeze([
     'Pistachio Kulfi',
     'Pistachio kulfi',
     'Slow-reduced creamy malai kulfi scented with green cardamom, saffron strands and crushed pistachios.',
-    325,
     'veg'
   ),
   tableEntry(
@@ -164,7 +155,6 @@ export const TABLE_MENU = Object.freeze([
     'Gajar Ka Halwa',
     'Gajar ka halwa',
     'Warm slow-simmered red carrot pudding enriched with khoya, roasted cashews and toasted almonds.',
-    355,
     'veg'
   ),
   tableEntry(
@@ -173,7 +163,6 @@ export const TABLE_MENU = Object.freeze([
     'Shahi Tukda',
     'Shahi tukda',
     'Crisp ghee-toasted brioche soaked in rose-saffron rabri and topped with pistachio slivers and petals.',
-    375,
     'veg'
   ),
 ]);

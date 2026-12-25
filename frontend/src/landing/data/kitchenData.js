@@ -1,3 +1,5 @@
+import { COMBO_PRICES } from './menuPrices.js';
+
 /**
  * Single source of truth for Phase 1D:
  * - Mini Category Icon Strip (reuses approved 512px transparent dish cutouts)
@@ -86,8 +88,8 @@ export const SIGNATURE_COMBOS = [
     reviews: '3.8K',
     description:
       'Flame-grilled tandoori chicken, succulent malai tikka, seekh kebabs and freshly baked naan.',
-    price: 1690,
-    oldPrice: 2180,
+    price: COMBO_PRICES['combo-tandoor'].price,
+    oldPrice: COMBO_PRICES['combo-tandoor'].oldPrice,
     image: '/assets/kitchen/optimized/combo-tandoor.webp',
     alt: 'Royal Tandoor Box platter with charred tandoori chicken, seekh kebabs, and mint chutney',
     objectPosition: '50% 48%',
@@ -102,8 +104,8 @@ export const SIGNATURE_COMBOS = [
     reviews: '2.1K',
     description:
       'Authentic Hyderabadi dum biryani, spicy chicken starters, traditional accompaniments and a sweet finish.',
-    price: 1850,
-    oldPrice: 2390,
+    price: COMBO_PRICES['combo-biryani'].price,
+    oldPrice: COMBO_PRICES['combo-biryani'].oldPrice,
     image: '/assets/kitchen/optimized/combo-biryani.webp',
     alt: 'Hyderabadi Chicken Dum Biryani bowl with cooling raita and salan',
     objectPosition: '50% 50%',
@@ -118,8 +120,8 @@ export const SIGNATURE_COMBOS = [
     reviews: '1.6K',
     description:
       'Rich Indian curries, aromatic rice and freshly prepared tandoor breads, perfect for sharing.',
-    price: 2190,
-    oldPrice: 2690,
+    price: COMBO_PRICES['combo-kadhai'].price,
+    oldPrice: COMBO_PRICES['combo-kadhai'].oldPrice,
     image: '/assets/kitchen/optimized/combo-kadhai.webp',
     alt: 'Chef cooking over blazing fire in an iron kadhai',
     objectPosition: '50% 46%',
@@ -134,8 +136,8 @@ export const SIGNATURE_COMBOS = [
     reviews: '940',
     description:
       'An extravagant selection of signature biryanis, tandoori delicacies, rich curries, breads and traditional desserts.',
-    price: 6990,
-    oldPrice: 8900,
+    price: COMBO_PRICES['combo-feast'].price,
+    oldPrice: COMBO_PRICES['combo-feast'].oldPrice,
     image: '/assets/kitchen/optimized/combo-feast.webp',
     alt: 'Candlelit Indian sharing dinner table with biryani, curries, and garlic naan',
     objectPosition: '50% 50%',

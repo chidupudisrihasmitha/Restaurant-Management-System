@@ -1,3 +1,5 @@
+import { DISH_PRICES } from './menuPrices.js';
+
 /**
  * Centralized hero asset paths, 14 extracted Indian spice/ingredient sprites,
  * and authoritative metadata for all 8 signature Indian dishes.
@@ -40,7 +42,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Long-grain saffron basmati slow-sealed over spiced chicken, caramelised onions, fresh mint and whole garam masala.',
     notes: 'aromatic · saffron · slow-sealed · royal',
-    price: 645,
+    price: DISH_PRICES['dish-biryani'],
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-biryani-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-biryani.webp',
@@ -61,7 +63,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Char-roasted bone-in chicken marinated overnight in hung curd, Kashmiri chilli, roasted spices and charred lemon.',
     notes: 'smoky · charred · bold spice · tangy',
-    price: 595,
+    price: DISH_PRICES['dish-tandoori'],
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-tandoori-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-tandoori.webp',
@@ -82,7 +84,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Tandoor-seared chicken simmered in velvety heirloom tomato-butter makhani gravy with kasuri methi and cream.',
     notes: 'velvety · rich · smoky tomato · classic',
-    price: 625,
+    price: DISH_PRICES['dish-butterchicken'],
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-butterchicken-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-butterchicken.webp',
@@ -103,7 +105,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Hand-cut cottage cheese cubes blistered over live coals with bell peppers, red onion, mint and roasted cumin.',
     notes: 'char-kissed · herbaceous · savoury · crisp',
-    price: 495,
+    price: DISH_PRICES['dish-paneer'],
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-paneer-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-paneer.webp',
@@ -124,7 +126,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Bone-in lamb slow-braised in aromatic Kashmiri chilli oil with black cardamom, cinnamon bark, garlic and ginger.',
     notes: 'deep · warming · slow-braised · aromatic',
-    price: 795,
+    price: DISH_PRICES['dish-mutton'],
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-mutton-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-mutton.webp',
@@ -145,7 +147,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Crisp Southern-spiced chicken morsels tossed with blistered curry leaves, green chillies, red onion rings and lime.',
     notes: 'fiery · crunchy · tempered · zesty',
-    price: 475,
+    price: DISH_PRICES['dish-chicken65'],
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-chicken65-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-chicken65.webp',
@@ -166,7 +168,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Whole black urad lentils slow-simmered overnight over gentle embers with cultured butter, ginger and fresh cream.',
     notes: 'creamy · earthy · overnight · comforting',
-    price: 445,
+    price: DISH_PRICES['dish-dal'],
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-dal-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-dal.webp',
@@ -187,7 +189,7 @@ export const HERO_DISHES = Object.freeze([
     description:
       'Warm khoya dumplings steeped in cardamom-rose saffron syrup, finished with slivered green pistachios and petals.',
     notes: 'warm · floral · saffron syrup · indulgent',
-    price: 345,
+    price: DISH_PRICES['dish-gulabjamun'],
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-gulabjamun-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-gulabjamun.webp',
