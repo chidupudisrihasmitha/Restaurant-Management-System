@@ -1,0 +1,609 @@
+/* Phase 2 — DineVerse Professional 3D Liquid Glass Authentication
+ * Faithful to references/liquid-glass-login-reference.webp
+ * Palette: Charcoal #17191C | Graphite #363B40 | Champagne #D8C6AA | Ivory #F5F3EF | Burgundy #581D2D
+ */
+
+.dv-auth,
+.dv-auth *,
+.dv-auth *::before,
+.dv-auth *::after {
+  box-sizing: border-box;
+}
+
+.dv-auth {
+  --mx: 50%;
+  --my: 24%;
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  background: #17191c;
+  color: #f5f3ef;
+  overflow-x: clip;
+  overflow-y: auto;
+  font-family: var(--dv-font-body, 'Inter', system-ui, sans-serif);
+}
+
+/* Full-screen contemporary restaurant background (zero video!) */
+.dv-auth__bg {
+  position: fixed;
+  inset: -16px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dv-auth__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  transform: scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dv-auth__bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(23, 25, 28, 0.14) 0%, rgba(16, 16, 18, 0.56) 72%, rgba(10, 10, 12, 0.78) 100%),
+    linear-gradient(180deg, rgba(16, 14, 14, 0.36) 0%, rgba(16, 14, 14, 0.12) 45%, rgba(14, 12, 12, 0.54) 100%);
+}
+
+/* Subtle top-left Back to Home crystal pill */
+.dv-auth__back {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(23, 25, 28, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f5f3ef;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.dv-auth__back:hover {
+  background: rgba(88, 29, 45, 0.65);
+  border-color: rgba(216, 198, 170, 0.55);
+  transform: translateX(-2px);
+}
+
+/* 3D Perspective Container */
+.dv-auth__stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 468px;
+  perspective: 1400px;
+}
+
+/* ==================== MULTI-LAYER 3D LIQUID GLASS PANEL ==================== */
+.dv-glass {
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 4vw, 40px) clamp(24px, 3.6vw, 38px) clamp(24px, 3.2vw, 32px);
+  border-radius: 42px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(216, 212, 206, 0.06) 44%, rgba(30, 26, 28, 0.24) 100%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    0 34px 80px rgba(8, 6, 8, 0.54),
+    0 12px 28px rgba(12, 8, 10, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 0 38px rgba(255, 248, 236, 0.05);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.dv-glass--tilting {
+  transition: transform 0.12s ease-out;
+}
+
+/* Curved silver-white refractive crystal rim bevel (mask-composite ring) */
+.dv-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    conic-gradient(
+      from 210deg at 50% 50%,
+      rgba(255, 255, 255, 0.96) 0deg,
+      rgba(216, 198, 170, 0.42) 60deg,
+      rgba(255, 255, 255, 0.22) 126deg,
+      rgba(255, 255, 255, 0.94) 190deg,
+      rgba(195, 214, 234, 0.34) 254deg,
+      rgba(255, 255, 255, 0.26) 314deg,
+      rgba(255, 255, 255, 0.96) 360deg
+    );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Dynamic pointer-responsive specular sheen */
+.dv-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(255, 252, 244, 0.18) 0%,
+    rgba(216, 198, 170, 0.05) 38%,
+    transparent 70%
+  );
+}
+
+.dv-glass__inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .dv-glass {
+    background: rgba(26, 24, 28, 0.88);
+  }
+}
+
+/* ==================== BRANDING & HEADINGS ==================== */
+.dv-auth__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.dv-auth__emblem {
+  color: #d8c6aa;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+.dv-auth__wordmark {
+  font-family: var(--dv-font-heading, 'Inter', sans-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: #f5f3ef;
+  padding-left: 0.38em;
+}
+
+.dv-auth__submark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.78);
+}
+
+.dv-auth__submark::before,
+.dv-auth__submark::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: rgba(216, 198, 170, 0.5);
+}
+
+.dv-auth__title {
+  margin: 18px 0 0;
+  text-align: center;
+  font-family: var(--dv-font-heading, 'Inter', sans-serif);
+  font-size: clamp(1.7rem, 3vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.dv-auth__lead {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: rgba(245, 243, 239, 0.80);
+}
+
+/* ==================== SLIDING SEGMENTED CONTROL ==================== */
+.dv-seg {
+  position: relative;
+  margin: 22px 0 20px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(23, 25, 28, 0.26);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.dv-seg__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.96) 0%, rgba(226, 220, 212, 0.92) 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dv-seg--register .dv-seg__thumb {
+  transform: translateX(100%);
+}
+
+.dv-seg__btn {
+  position: relative;
+  z-index: 2;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  font-family: var(--dv-font-body, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(245, 243, 239, 0.86);
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.dv-seg__btn--active {
+  color: #581d2d;
+  font-weight: 700;
+}
+
+/* ==================== FORM & RECESSED CRYSTAL INPUTS ==================== */
+.dv-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.dv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dv-field__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.dv-field__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(23, 25, 28, 0.26);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.22);
+  padding: 0 14px 0 16px;
+  gap: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dv-field__wrap:focus-within {
+  border-color: rgba(216, 198, 170, 0.82);
+  background: rgba(23, 25, 28, 0.42);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.24),
+    0 0 0 3px rgba(216, 198, 170, 0.16);
+}
+
+.dv-field__wrap--error {
+  border-color: rgba(242, 118, 128, 0.86);
+}
+
+.dv-field__icon {
+  color: rgba(245, 243, 239, 0.72);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.dv-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #f5f3ef;
+  font-family: inherit;
+  font-size: 0.90rem;
+  outline: none;
+}
+
+.dv-field__input::placeholder {
+  color: rgba(245, 243, 239, 0.62);
+}
+
+/* Preserve smoky recessed crystal appearance when browsers autofill inputs */
+.dv-field__input:-webkit-autofill,
+.dv-field__input:-webkit-autofill:hover,
+.dv-field__input:-webkit-autofill:focus,
+.dv-field__input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f5f3ef;
+  caret-color: #f5f3ef;
+  -webkit-box-shadow: 0 0 0 1000px rgba(24, 24, 28, 0.78) inset;
+  box-shadow: 0 0 0 1000px rgba(24, 24, 28, 0.78) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.dv-field__eye {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 243, 239, 0.74);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dv-field__eye:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.dv-field__error {
+  padding-left: 16px;
+  font-size: 0.72rem;
+  color: #ffb3ba;
+  min-height: 0;
+}
+
+/* Password strength bar */
+.dv-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 14px 0;
+  font-size: 0.68rem;
+  color: rgba(245, 243, 239, 0.78);
+}
+
+.dv-strength__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.dv-strength__bar {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s ease;
+}
+
+.dv-strength__bar--weak { background: #e86b72; }
+.dv-strength__bar--fair { background: #e6b85c; }
+.dv-strength__bar--good { background: #8cc98f; }
+.dv-strength__bar--strong { background: #4cb972; }
+
+/* Remember me & Forgot password row */
+.dv-auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px;
+  font-size: 0.78rem;
+}
+
+.dv-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245, 243, 239, 0.88);
+  cursor: pointer;
+}
+
+.dv-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.56);
+  background: rgba(23, 25, 28, 0.24);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.dv-check input::before {
+  content: '';
+  width: 8px;
+  height: 5px;
+  border-left: 1.8px solid #ffffff;
+  border-bottom: 1.8px solid #ffffff;
+  transform: rotate(-45deg) translateY(-1px) scale(0);
+  transition: transform 0.14s ease;
+}
+
+.dv-check input:checked {
+  background: #581d2d;
+  border-color: rgba(216, 198, 170, 0.78);
+}
+
+.dv-check input:checked::before {
+  transform: rotate(-45deg) translateY(-1px) scale(1);
+}
+
+.dv-check input:focus-visible {
+  outline: 2px solid rgba(216, 198, 170, 0.75);
+  outline-offset: 2px;
+}
+
+.dv-text-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: rgba(245, 243, 239, 0.90);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.dv-text-link:hover {
+  color: #d8c6aa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Status alert banner (honest backend-pending messaging) */
+.dv-auth__alert {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 198, 170, 0.44);
+  background: rgba(88, 29, 45, 0.42);
+  color: #f5f3ef;
+  font-size: 0.78rem;
+  line-height: 1.44;
+  text-align: center;
+}
+
+/* Primary burgundy button & secondary crystal button */
+.dv-auth__primary {
+  height: 48px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 210, 0.22);
+  background: linear-gradient(180deg, #6e2438 0%, #581d2d 55%, #441522 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(42, 8, 18, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dv-auth__primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(42, 8, 18, 0.56), inset 0 1px 1px rgba(255, 255, 255, 0.34);
+}
+
+.dv-auth__primary:active:not(:disabled) { transform: scale(0.985); }
+.dv-auth__primary:disabled { opacity: 0.6; cursor: wait; }
+
+.dv-auth__or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: rgba(245, 243, 239, 0.68);
+  margin: 2px 0;
+}
+
+.dv-auth__or::before,
+.dv-auth__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.20);
+}
+
+.dv-auth__secondary {
+  height: 46px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(23, 25, 28, 0.22);
+  color: #f5f3ef;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dv-auth__secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.dv-auth__foot-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(245, 243, 239, 0.64);
+}
+
+.dv-auth__foot-note button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #d8c6aa;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .dv-auth {
+    padding-top: 72px;
+    justify-content: flex-start;
+  }
+  .dv-glass {
+    border-radius: 30px;
+    padding: 26px 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-glass,
+  .dv-auth__bg-img,
+  .dv-seg__thumb {
+    transition: none !important;
+  }
+}

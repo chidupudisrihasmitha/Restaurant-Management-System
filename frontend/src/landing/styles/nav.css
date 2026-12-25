@@ -140,6 +140,20 @@
   outline-offset: 2px;
 }
 
+.dv-btn-nav--ghost {
+  border: 1px solid rgba(254, 213, 87, 0.34);
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  padding: 0 16px;
+}
+
+.dv-btn-nav--ghost:hover {
+  border-color: var(--dv-yellow-bright);
+  color: var(--dv-yellow-bright);
+  background: rgba(254, 213, 87, 0.1);
+}
+
 .dv-btn-nav--outline {
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   color: var(--dv-white);

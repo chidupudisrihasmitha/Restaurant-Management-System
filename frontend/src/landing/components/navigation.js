@@ -4,7 +4,7 @@ import { BRAND_CONFIG } from '../../shared/brandConfig.js';
  * Floating pill navigation bar matching the reference composition.
  * Unimplemented sections provide honest non-breaking feedback without dead routes.
  */
-export function createNavigation({ onToast }) {
+export function createNavigation({ onToast, onNavigateAuth }) {
   const wrap = document.createElement('header');
   wrap.className = 'dv-nav-wrap';
 
@@ -37,6 +37,15 @@ export function createNavigation({ onToast }) {
             <span>${action.label}</span>
             <span class="dv-btn-nav__arrow" aria-hidden="true">→</span>
           </button>`;
+      }
+      if (action.variant === 'ghost' && action.route) {
+        return `
+          <a
+            href="${action.route}"
+            class="dv-btn-nav dv-btn-nav--ghost"
+            data-action-id="${action.id}"
+            data-route="${action.route}"
+          >${action.label}</a>`;
       }
       return `
         <button
@@ -122,6 +131,14 @@ export function createNavigation({ onToast }) {
 
     const actionBtn = event.target.closest('[data-action-id]');
     if (actionBtn) {
+      if (actionBtn.dataset.route) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        setDrawerOpen(false);
+        if (onNavigateAuth) onNavigateAuth(actionBtn.dataset.route);
+        else window.location.assign(actionBtn.dataset.route);
+        return;
+      }
       event.preventDefault();
       setDrawerOpen(false);
       const label = actionBtn.querySelector('span')?.textContent.trim() || actionBtn.textContent.trim();

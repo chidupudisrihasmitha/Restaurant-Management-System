@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Full Landing Page Complete & Optimized (Phases 1A–1H) — Ready for Owner Acceptance before Phase 2.**  
-> All cinematic landing sections are live on `develop`: splash loader, floating navigation, rotating dining table hero, **Set Your Own Table** (20 dishes, centralized affordable pricing), Category Strip, Kitchen fire video, 4 combos, 9 expanding dining strips, CSS 3D Menu Book, 4-zone Inline Booking Preview Card, Elastic SVG Jelly Ribbon, 3D Beverage Theatre (`98.2 FPS`, `0` long frames), Offers Slider (4 verified bundles), Night Mood Marquee, Fire & Steam Split-Video Theatre, and Animated DineVerse Footer. Verified **`0` long frames across all 5 profiled animations**, **`0` DOM node delta** across 5 full-page cycles, **`0` console/network errors**, and passing `vite build` + `pytest`. Auth, 3D scene, SQLite, and ADS modules remain planned for Phases 2–6.
+> **Current Status:** **Landing Page (Phases 1A–1H) & Phase 2 Liquid Glass Authentication UI Complete on `develop`.**  
+> All cinematic landing sections are live alongside the new code-split `/auth` experience (`/auth`, `/auth?mode=register`, `/auth?mode=forgot-password`) accessible via the navbar `SIGN IN` link. Verified **`8/8` responsive viewports (`0` horizontal overflow)**, **`0` DOM node delta** across 5 landing↔auth cycles, preorder persistence (`Biryani + Chicken 65 = ₹470`), **`0` console/network errors**, and passing `vite build` + `pytest`. Real backend auth APIs, 3D venue reconstruction, SQLite, and ADS modules remain planned for Phases 3–6.
 
 ---
 

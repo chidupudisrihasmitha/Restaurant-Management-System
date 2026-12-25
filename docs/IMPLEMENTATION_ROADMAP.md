@@ -2,7 +2,7 @@
 
 **Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
 **Course:** Advanced Data Structures (ADS)  
-**Current Position:** **Phase 1H Complete — Full Landing Page (Phases 1A–1H) Production-Ready!** Awaiting explicit owner acceptance before starting **Phase 2**.
+**Current Position:** **Phase 2 Frontend UI Complete — Awaiting Owner Approval before Phase 3 (3D Restaurant Reconstruction).** Backend auth endpoints remain scheduled for **Phase 5**.
 
 This is the single authoritative roadmap for the project. All earlier backend-first plans are retired.
 
@@ -33,8 +33,8 @@ This is the single authoritative roadmap for the project. All earlier backend-fi
 | **Phase 1F** | Elastic jelly ribbon, 3D beverage theatre (8 mocktails), offers slider (4 verified bundles), and night mood marquee | Approved |
 | **Phase 1G** | Fire & Steam split-video experience (Indian cooking) and animated DineVerse footer | Approved |
 | **Phase 1H** | Landing page comparison, responsiveness, and performance optimization (`0` long frames app-wide, `98.2 FPS` reel) | Complete — Ready for Final Acceptance |
-| **Phase 2** | Premium login and registration experience (`frontend/src/auth/` + auth UX) | Planned (Next) |
-| **Phase 3** | Realistic 3D restaurant reconstruction (`frontend/src/booking3d/` with Three.js & licensed GLB/HDRI assets — preserving reference architecture) | Planned |
+| **Phase 2** | Premium login and registration experience (`frontend/src/auth/` + SPA routing & Liquid Glass UX) | Complete (UI Only; backend auth in Phase 5) |
+| **Phase 3** | Realistic 3D restaurant reconstruction (`frontend/src/booking3d/` with Three.js & licensed GLB/HDRI assets — preserving reference architecture) | Planned (Next) |
 | **Phase 4** | Interactive 3D table booking (seat picking, floor plan overlay, reservation sheet, confirmation ticket) | Planned |
 | **Phase 5** | Python backend, SQLite persistence, and ADS algorithms (`data_structures/`, `algorithms/`, full REST API & tests) | Planned |
 | **Phase 6** | Complete application integration (end-to-end landing pre-order, auth, 3D booking, and FastAPI/SQLite API) | Planned |

@@ -27,6 +27,7 @@ export const BRAND_CONFIG = Object.freeze({
     { id: 'kitchen', label: 'KITCHEN', href: '#kitchen', active: false, available: false, targetPhase: 'Phase 1D' },
   ]),
   navActions: Object.freeze([
+    { id: 'sign-in', label: 'SIGN IN', variant: 'ghost', available: true, route: '/auth' },
     { id: 'book-3d', label: 'BOOK IN 3D', variant: 'outline', available: false, targetPhase: 'Phase 3–4' },
     { id: 'book-table', label: 'BOOK A TABLE', variant: 'primary', available: false, targetPhase: 'Phase 1E / 4' },
   ]),

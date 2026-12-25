@@ -40,7 +40,7 @@ gsap.registerPlugin(ScrollTrigger);
  * crimson marquee divider ticker, and Set Your Own Table interactive experience.
  * Initializes a single Lenis instance synchronized with GSAP ScrollTrigger.
  */
-export function initLandingModule(mountEl) {
+export function initLandingModule(mountEl, { onNavigateAuth } = {}) {
   if (!mountEl) {
     throw new Error('Landing module mount element not found.');
   }
@@ -61,7 +61,7 @@ export function initLandingModule(mountEl) {
   }
 
   const splash = createSplashLoader();
-  const nav = createNavigation({ onToast: showToast });
+  const nav = createNavigation({ onToast: showToast, onNavigateAuth });
   const hero = createHeroSection();
   const controller = createHeroController(hero.refs, {
     updateDishAngles: hero.updateDishAngles,
