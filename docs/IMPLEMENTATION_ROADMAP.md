@@ -2,7 +2,7 @@
 
 **Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
 **Course:** Advanced Data Structures (ADS)  
-**Current Position:** Phase 1C (`Set Your Own Table`) complete — awaiting explicit visual approval before starting **Phase 1D**.
+**Current Position:** Phase 1D (`Mini Category Strip`, `The Kitchen`, `4 Signature Combos`, `9 Expanding Dining Strips`) complete — awaiting explicit visual approval before starting **Phase 1E**.
 
 This is the single authoritative roadmap for the project. All earlier backend-first plans are retired.
 
@@ -27,9 +27,9 @@ This is the single authoritative roadmap for the project. All earlier backend-fi
 | **Phase 0B** | GitHub integration (public-repo history cleanup, `.gitignore` hardening, roadmap alignment, clean push of `main`, `develop`, and `phase-0-foundation-complete`) | Approved & Complete |
 | **Phase 1A** | Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Indian food content, strict reference UI — refined in Phase 1A.1)* | Approved |
 | **Phase 1B** | Interactive rotating dining table hero (8 signature Indian dishes, rotation, focus, drag, Indian spice/ingredient burst — polished in Phase 1B.1) | Approved |
-| **Phase 1C** | Set Your Own Table experience (20 real Indian dishes, interactive curved plate placement, quantity badges, notched paper receipt) | Complete — Awaiting Visual Approval |
-| **Phase 1D** | Mini category icon strip, Kitchen video (Indian cooking), combo cards, and expanding dining strips | Planned (Next) |
-| **Phase 1E** | Scroll-driven 3D menu book and inline booking card | Planned |
+| **Phase 1C** | Set Your Own Table experience (20 real Indian dishes, interactive curved plate placement, quantity badges, notched paper receipt) | Approved |
+| **Phase 1D** | Mini category icon strip, Kitchen video (Indian cooking), 4 combo cards, and 9 expanding dining strips | Complete — Awaiting Visual Approval |
+| **Phase 1E** | Scroll-driven 3D menu book and inline booking card | Planned (Next) |
 | **Phase 1F** | Cocktail reel, jelly ribbon, offers slider, and night mood marquee | Planned |
 | **Phase 1G** | Fire & Steam split-video experience (Indian cooking) and footer | Planned |
 | **Phase 1H** | Landing page comparison, responsiveness, and performance verification | Planned |

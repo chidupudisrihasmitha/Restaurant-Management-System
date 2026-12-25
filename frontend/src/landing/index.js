@@ -3,6 +3,8 @@ import './styles/splash.css';
 import './styles/nav.css';
 import './styles/hero.css';
 import './styles/buildTable.css';
+import './styles/kitchen.css';
+import './styles/diningStrips.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,6 +15,8 @@ import { createSplashLoader, preloadCriticalAssets } from './components/splashLo
 import { createNavigation } from './components/navigation.js';
 import { createHeroSection } from './components/heroSection.js';
 import { createBuildTableSection } from './components/buildTableSection.js';
+import { createKitchenSections } from './components/kitchenSection.js';
+import { createDiningStripsSection } from './components/diningStrips.js';
 import { createHeroController } from './animations/heroController.js';
 import { runHeroEntrance } from './animations/heroEntrance.js';
 
@@ -52,8 +56,36 @@ export function initLandingModule(mountEl) {
   });
   const buildTable = createBuildTableSection({ onToast: showToast });
 
+  function scrollToElement(el) {
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY;
+    if (lenis) lenis.scrollTo(y, { duration: 0.9 });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  const kitchen = createKitchenSections({
+    onSelectCategory: (tabId) => {
+      buildTable.setCategory(tabId);
+      scrollToElement(buildTable.section);
+    },
+    onNavigateMenu: () => scrollToElement(buildTable.section),
+    onToast: showToast,
+  });
+  const diningStrips = createDiningStripsSection();
+
   mountEl.innerHTML = '';
-  mountEl.append(nav.wrap, nav.drawer, hero.section, hero.ticker, buildTable.section, toast, splash.el);
+  mountEl.append(
+    nav.wrap,
+    nav.drawer,
+    hero.section,
+    hero.ticker,
+    buildTable.section,
+    kitchen.cravingSection,
+    kitchen.kitchenSection,
+    diningStrips.section,
+    toast,
+    splash.el
+  );
 
   // Single Lenis smooth-scroll instance synchronized with GSAP ScrollTrigger
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,7 +136,7 @@ export function initLandingModule(mountEl) {
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1C',
+    phase: '1D',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],
@@ -132,6 +164,32 @@ export function initLandingModule(mountEl) {
     },
   };
 
+  window.__DINEVERSE_KITCHEN__ = {
+    getVideoState: () => kitchen.getVideoState(),
+    toggleVideo: () => kitchen.toggleVideo(),
+    scrollToCraving: () => {
+      const y = kitchen.cravingSection.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+    scrollToKitchen: () => {
+      const y = kitchen.kitchenSection.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+  };
+
+  window.__DINEVERSE_STRIPS__ = {
+    setActive: (idx) => diningStrips.setActive(idx),
+    getActiveIndex: () => diningStrips.getActiveIndex(),
+    getStripCount: () => diningStrips.getStripCount(),
+    scrollTo: () => {
+      const y = diningStrips.section.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+  };
+
   return function destroyLandingModule() {
     disposed = true;
     if (toastTimer) window.clearTimeout(toastTimer);
@@ -140,11 +198,15 @@ export function initLandingModule(mountEl) {
     revertEntrance();
     controller.destroy();
     buildTable.destroy();
+    kitchen.destroy();
+    diningStrips.destroy();
     splash.destroy();
     nav.destroy();
     hero.destroy();
     toast.remove();
     delete window.__DINEVERSE_HERO__;
     delete window.__DINEVERSE_TABLE__;
+    delete window.__DINEVERSE_KITCHEN__;
+    delete window.__DINEVERSE_STRIPS__;
   };
 }
