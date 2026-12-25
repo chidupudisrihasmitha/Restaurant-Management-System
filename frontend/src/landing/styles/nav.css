@@ -1,30 +1,33 @@
-/* Floating pill navigation bar matched to reference 01-hero-rotating-table.png */
+/* Floating pill nav — reference proportions: ~80-86% width centered, height ~7.6vh, top ~2.3vh */
 .dv-nav-wrap {
   position: fixed;
-  top: 14px;
+  top: clamp(14px, 2.3vh, 24px);
   left: 0;
   right: 0;
   z-index: var(--dv-z-nav);
   display: flex;
   justify-content: center;
-  padding: 0 clamp(12px, 3vw, 40px);
+  padding: 0 clamp(16px, 6vw, 110px);
   pointer-events: none;
 }
 
 .dv-nav {
   width: 100%;
-  max-width: 1420px;
+  max-width: 1520px;
   height: var(--dv-nav-height);
   padding: 0 clamp(14px, 2vw, 24px);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(154, 29, 43, 0.94) 0%, rgba(122, 19, 30, 0.94) 100%);
-  border: 1.5px solid rgba(254, 213, 87, 0.58);
-  box-shadow: 0 10px 28px rgba(24, 6, 4, 0.36);
+  background: linear-gradient(180deg, rgba(162, 26, 40, 0.96) 0%, rgba(124, 16, 28, 0.96) 100%);
+  border: 1.5px solid rgba(254, 213, 87, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 160, 0.16),
+    0 12px 30px rgba(24, 6, 4, 0.38);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   pointer-events: auto;
+  will-change: transform, opacity;
 }
 
 /* Brand lockup */
@@ -38,8 +41,8 @@
 }
 
 .dv-nav__logo-mark {
-  width: 34px;
-  height: 34px;
+  width: clamp(32px, 4.2vh, 38px);
+  height: clamp(32px, 4.2vh, 38px);
   flex-shrink: 0;
 }
 
@@ -52,7 +55,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
 }
 
 .dv-nav__logo-text .accent {
@@ -65,7 +68,7 @@
 .dv-nav__links {
   display: flex;
   align-items: center;
-  gap: clamp(8px, 1.5vw, 24px);
+  gap: clamp(8px, 1.5vw, 26px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -75,16 +78,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
+  padding: 9px 16px;
   border-radius: 999px;
   font-family: var(--dv-font-heading);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.92);
-  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.94);
+  transition: color 0.2s ease, background-color 0.2s ease;
   white-space: nowrap;
 }
 
@@ -95,10 +98,10 @@
 }
 
 .dv-nav__link--active {
-  background: linear-gradient(180deg, #ffe070 0%, var(--dv-yellow) 100%);
+  background: linear-gradient(180deg, #ffe277 0%, var(--dv-yellow) 100%);
   color: var(--dv-ink-dark);
-  padding: 9px 20px;
-  box-shadow: 0 3px 10px rgba(246, 184, 0, 0.28);
+  padding: 10px 24px;
+  box-shadow: 0 3px 12px rgba(246, 184, 0, 0.34);
 }
 
 .dv-nav__link--active:hover,
@@ -118,9 +121,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  height: 38px;
-  padding: 0 18px;
+  gap: 10px;
+  height: clamp(38px, 4.8vh, 44px);
+  padding: 0 20px;
   border-radius: 999px;
   font-family: var(--dv-font-heading);
   font-size: 0.72rem;
@@ -137,7 +140,7 @@
 }
 
 .dv-btn-nav--outline {
-  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   color: var(--dv-white);
   background: transparent;
 }
@@ -150,23 +153,23 @@
 .dv-btn-nav--primary {
   background: var(--dv-yellow-bright);
   color: var(--dv-ink-dark);
-  padding: 0 8px 0 18px;
+  padding: 0 8px 0 20px;
 }
 
 .dv-btn-nav--primary:hover {
-  background: #ffe27b;
+  background: #ffe588;
 }
 
 .dv-btn-nav__arrow {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--dv-crimson);
   color: var(--dv-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1;
 }
 
@@ -176,7 +179,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid rgba(254, 213, 87, 0.55);
+  border: 1.5px solid rgba(254, 213, 87, 0.58);
   align-items: center;
   justify-content: center;
   color: var(--dv-white);

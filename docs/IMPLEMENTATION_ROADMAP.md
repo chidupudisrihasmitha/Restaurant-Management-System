@@ -2,7 +2,7 @@
 
 **Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
 **Course:** Advanced Data Structures (ADS)  
-**Current Position:** Phase 1A complete — awaiting explicit approval before starting **Phase 1B**.
+**Current Position:** Phase 1A.1 strict reference fidelity correction complete — awaiting explicit visual approval before starting **Phase 1B**.
 
 This is the single authoritative roadmap for the project. All earlier backend-first plans are retired.
 
@@ -25,7 +25,7 @@ This is the single authoritative roadmap for the project. All earlier backend-fi
 | **Phase 0** | Project foundation (single root Git repo, independent `frontend/` and `backend/`, stub modules, baseline docs) | Complete |
 | **Phase 0A** | Deep reference audit and foundation verification (`references/` normalization, dependency installs, health/build checks, breakdown docs) | Complete |
 | **Phase 0B** | GitHub integration (public-repo history cleanup, `.gitignore` hardening, roadmap alignment, clean push of `main`, `develop`, and `phase-0-foundation-complete`) | Approved & Complete |
-| **Phase 1A** | Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Indian food content, strict reference UI)* | Complete — Awaiting Approval |
+| **Phase 1A** | Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Indian food content, strict reference UI — refined in Phase 1A.1)* | Complete — Awaiting Visual Approval |
 | **Phase 1B** | Interactive rotating dining table hero (8 signature Indian dishes, rotation, focus, drag, Indian spice/ingredient burst) | Planned (Next) |
 | **Phase 1C** | Set Your Own Table experience (interactive dish placement, quantity badges, sticky ticket) | Planned |
 | **Phase 1D** | Kitchen video (Indian cooking), combo cards, and expanding dining strips | Planned |

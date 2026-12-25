@@ -43,8 +43,8 @@ export function initLandingModule(mountEl) {
 
   const criticalUrls = [
     HERO_ASSETS.linen,
-    ...HERO_DISHES.slice(0, 4).map((d) => d.imageSm),
-    HERO_DISHES[HERO_DISHES.length - 1].imageSm,
+    HERO_ASSETS.brushHalo,
+    ...HERO_DISHES.map((d) => d.imageSm),
   ];
 
   let revertEntrance = () => {};
@@ -62,11 +62,12 @@ export function initLandingModule(mountEl) {
     hero.upgradeHighResImages();
   });
 
-  // Expose minimal read-only verification hook for Phase 1A QA scripts
+  // Expose minimal read-only verification hook for Phase 1A.1 QA scripts
   window.__DINEVERSE_HERO__ = {
-    phase: '1A',
+    phase: '1A.1',
     dishCount: HERO_DISHES.length,
     activeDishId: HERO_DISHES[0].id,
+    getUpgradedCount: () => hero.getUpgradedCount(),
     skipSplash: () => splash.dismiss(),
   };
 

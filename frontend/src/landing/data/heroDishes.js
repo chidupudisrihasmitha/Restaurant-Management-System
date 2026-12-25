@@ -10,6 +10,7 @@
 export const HERO_ASSETS = Object.freeze({
   linen: '/assets/hero/optimized/linen.webp',
   linenSm: '/assets/hero/optimized/linen-sm.webp',
+  brushHalo: '/assets/hero/optimized/brush-halo.webp',
   propsBase: '/assets/hero/optimized/props',
 });
 

@@ -1,26 +1,32 @@
-/* Design tokens directly matched to sampled reference values (01-hero-rotating-table.png) */
+/* Design tokens directly matched to sampled reference values (01-hero-rotating-table.png, 1895x876) */
 :root {
-  /* Core palette (sampled) */
-  --dv-bg-top-left: #7b3314;
-  --dv-bg-mid: #6d2b0e;
-  --dv-bg-bottom: #56200a;
-  --dv-bg-corner: #391708;
-  --dv-splash-top: #260f07;
-  --dv-splash-deep: #0b0402;
+  /* Sampled background lighting field */
+  --dv-bg-glow: #843e1e;
+  --dv-bg-top-left: #702f14;
+  --dv-bg-mid-left: #6c2a0e;
+  --dv-bg-lower: #5f240b;
+  --dv-bg-deep: #531f0a;
+  --dv-bg-corner: #351407;
 
+  /* Splash loader tones (landing_page.mp4 00:00-00:01.6) */
+  --dv-splash-core: #4a1e0c;
+  --dv-splash-mid: #230c05;
+  --dv-splash-deep: #090302;
+
+  /* Crimson UI & ticker accents (sampled) */
   --dv-crimson: #991c2a;
-  --dv-crimson-deep: #781220;
-  --dv-ticker-bg: #b41f2f;
-  --dv-ticker-accent: #f48c62;
+  --dv-crimson-deep: #74101d;
+  --dv-ticker-left: #bf1d36;
+  --dv-ticker-glow: #e2401c;
 
+  /* Highlight typography & linen */
   --dv-yellow: #f6b800;
   --dv-yellow-bright: #fed557;
   --dv-white: #ffffff;
   --dv-ink-dark: #280d07;
-  --dv-linen-base: #e2cfb2;
-  --dv-linen-tint: #dcbf9d;
-  --dv-halo-orange: #e2642a;
-  --dv-open-pill-bg: rgba(74, 54, 40, 0.72);
+  --dv-linen-warm: #d9b68a;
+  --dv-halo-orange: #e0671f;
+  --dv-open-pill-bg: rgba(74, 58, 44, 0.78);
   --dv-open-dot: #f6c945;
 
   --dv-veg: #2e7d32;
@@ -31,9 +37,9 @@
   --dv-font-heading: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --dv-font-body: 'Archivo', system-ui, -apple-system, sans-serif;
 
-  /* Dimensions & layering */
-  --dv-nav-height: 62px;
-  --dv-ticker-height: 32px;
+  /* Reference-derived normalized dimensions */
+  --dv-nav-height: clamp(58px, 7.6vh, 72px);
+  --dv-ticker-height: 38px;
   --dv-z-bg: 0;
   --dv-z-table: 10;
   --dv-z-info: 20;
@@ -56,7 +62,7 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background: var(--dv-bg-corner);
+  background: var(--dv-splash-deep);
   color: var(--dv-white);
   font-family: var(--dv-font-body);
   -webkit-font-smoothing: antialiased;
