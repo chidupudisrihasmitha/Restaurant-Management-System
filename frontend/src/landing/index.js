@@ -5,6 +5,8 @@ import './styles/hero.css';
 import './styles/buildTable.css';
 import './styles/kitchen.css';
 import './styles/diningStrips.css';
+import './styles/menuBook.css';
+import './styles/bookingPreview.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,6 +19,8 @@ import { createHeroSection } from './components/heroSection.js';
 import { createBuildTableSection } from './components/buildTableSection.js';
 import { createKitchenSections } from './components/kitchenSection.js';
 import { createDiningStripsSection } from './components/diningStrips.js';
+import { createMenuBookSection } from './components/menuBookSection.js';
+import { createBookingPreviewSection } from './components/bookingPreviewSection.js';
 import { createHeroController } from './animations/heroController.js';
 import { runHeroEntrance } from './animations/heroEntrance.js';
 
@@ -68,10 +72,15 @@ export function initLandingModule(mountEl) {
       buildTable.setCategory(tabId);
       scrollToElement(buildTable.section);
     },
-    onNavigateMenu: () => scrollToElement(buildTable.section),
+    onNavigateMenu: () => scrollToElement(menuBook.section),
     onToast: showToast,
   });
   const diningStrips = createDiningStripsSection();
+  const menuBook = createMenuBookSection({ getLenis: () => lenis });
+  const bookingPreview = createBookingPreviewSection({
+    onScrollToTable: () => scrollToElement(buildTable.section),
+    onToast: showToast,
+  });
 
   mountEl.innerHTML = '';
   mountEl.append(
@@ -83,6 +92,8 @@ export function initLandingModule(mountEl) {
     kitchen.cravingSection,
     kitchen.kitchenSection,
     diningStrips.section,
+    menuBook.section,
+    bookingPreview.section,
     toast,
     splash.el
   );
@@ -136,7 +147,7 @@ export function initLandingModule(mountEl) {
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1D',
+    phase: '1E',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],
@@ -190,6 +201,29 @@ export function initLandingModule(mountEl) {
     },
   };
 
+  window.__DINEVERSE_BOOK__ = {
+    goToChapter: (idx, immediate) => menuBook.goToChapter(idx, { immediate }),
+    setProgress: (p) => menuBook.setProgress(p),
+    getActiveChapter: () => menuBook.getActiveChapter(),
+    getProgress: () => menuBook.getProgress(),
+    scrollTo: () => {
+      const y = menuBook.section.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+  };
+
+  window.__DINEVERSE_BOOKING__ = {
+    selectZone: (id) => bookingPreview.selectZone(id),
+    setGuests: (n) => bookingPreview.setGuests(n),
+    getState: () => bookingPreview.getState(),
+    scrollTo: () => {
+      const y = bookingPreview.section.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+  };
+
   return function destroyLandingModule() {
     disposed = true;
     if (toastTimer) window.clearTimeout(toastTimer);
@@ -200,6 +234,8 @@ export function initLandingModule(mountEl) {
     buildTable.destroy();
     kitchen.destroy();
     diningStrips.destroy();
+    menuBook.destroy();
+    bookingPreview.destroy();
     splash.destroy();
     nav.destroy();
     hero.destroy();
@@ -208,5 +244,7 @@ export function initLandingModule(mountEl) {
     delete window.__DINEVERSE_TABLE__;
     delete window.__DINEVERSE_KITCHEN__;
     delete window.__DINEVERSE_STRIPS__;
+    delete window.__DINEVERSE_BOOK__;
+    delete window.__DINEVERSE_BOOKING__;
   };
 }

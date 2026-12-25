@@ -2,7 +2,7 @@
 
 **Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
 **Course:** Advanced Data Structures (ADS)  
-**Current Position:** Phase 1D (`Mini Category Strip`, `The Kitchen`, `4 Signature Combos`, `9 Expanding Dining Strips`) complete — awaiting explicit visual approval before starting **Phase 1E**.
+**Current Position:** Phase 1E (`Scroll-Driven 3D Menu Book` & `Inline Booking Preview Card`) complete — awaiting explicit visual approval before starting **Phase 1F**.
 
 This is the single authoritative roadmap for the project. All earlier backend-first plans are retired.
 
@@ -28,9 +28,9 @@ This is the single authoritative roadmap for the project. All earlier backend-fi
 | **Phase 1A** | Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Indian food content, strict reference UI — refined in Phase 1A.1)* | Approved |
 | **Phase 1B** | Interactive rotating dining table hero (8 signature Indian dishes, rotation, focus, drag, Indian spice/ingredient burst — polished in Phase 1B.1) | Approved |
 | **Phase 1C** | Set Your Own Table experience (20 real Indian dishes, interactive curved plate placement, quantity badges, notched paper receipt) | Approved |
-| **Phase 1D** | Mini category icon strip, Kitchen video (Indian cooking), 4 combo cards, and 9 expanding dining strips | Complete — Awaiting Visual Approval |
-| **Phase 1E** | Scroll-driven 3D menu book and inline booking card | Planned (Next) |
-| **Phase 1F** | Cocktail reel, jelly ribbon, offers slider, and night mood marquee | Planned |
+| **Phase 1D** | Mini category icon strip, Kitchen video (Indian cooking), 4 combo cards, and 9 expanding dining strips | Approved |
+| **Phase 1E** | Scroll-driven 3D menu book (embossed leather cover, 6 curved-lit leaves, 7 chips) and inline booking preview card | Complete — Awaiting Visual Approval |
+| **Phase 1F** | Cocktail reel, jelly ribbon, offers slider, and night mood marquee | Planned (Next) |
 | **Phase 1G** | Fire & Steam split-video experience (Indian cooking) and footer | Planned |
 | **Phase 1H** | Landing page comparison, responsiveness, and performance verification | Planned |
 | **Phase 2** | Premium login and registration experience (`frontend/src/auth/` + auth UX) | Planned |

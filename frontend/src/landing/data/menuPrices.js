@@ -51,14 +51,13 @@ export const COMBO_PRICES = Object.freeze({
   'combo-feast': { price: 1999, oldPrice: 2499 },
 });
 
-/** Planned Phase 1E beverages & refreshments pricing (INR). */
+/** Planned Phase 1E preview beverages & refreshments pricing (INR). */
 export const BEVERAGE_PRICES = Object.freeze({
-  'masala-chai': 45,
-  'rose-lassi': 95,
+  'masala-chai': 40,
+  'fresh-lime-soda': 70,
+  'sweet-lassi': 90,
   'mango-lassi': 110,
-  'mint-mojito': 120,
-  'kokum-fizz': 130,
-  'spiced-jamun-spritz': 160,
+  'signature-mocktail': 140,
 });
 
 export function getDishPrice(id) {

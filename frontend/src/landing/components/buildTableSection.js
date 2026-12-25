@@ -82,6 +82,7 @@ function saveOrder(orderMap) {
       PREORDER_STORAGE_KEY,
       JSON.stringify({ currency: BRAND_CONFIG.currency, count, total, items, updatedAt: Date.now() })
     );
+    window.dispatchEvent(new CustomEvent('dineverse:preorder-change'));
     return { count, total, items };
   } catch {
     return { count: 0, total: 0, items: [] };
