@@ -1,0 +1,92 @@
+/* Design tokens directly matched to sampled reference values (01-hero-rotating-table.png) */
+:root {
+  /* Core palette (sampled) */
+  --dv-bg-top-left: #7b3314;
+  --dv-bg-mid: #6d2b0e;
+  --dv-bg-bottom: #56200a;
+  --dv-bg-corner: #391708;
+  --dv-splash-top: #260f07;
+  --dv-splash-deep: #0b0402;
+
+  --dv-crimson: #991c2a;
+  --dv-crimson-deep: #781220;
+  --dv-ticker-bg: #b41f2f;
+  --dv-ticker-accent: #f48c62;
+
+  --dv-yellow: #f6b800;
+  --dv-yellow-bright: #fed557;
+  --dv-white: #ffffff;
+  --dv-ink-dark: #280d07;
+  --dv-linen-base: #e2cfb2;
+  --dv-linen-tint: #dcbf9d;
+  --dv-halo-orange: #e2642a;
+  --dv-open-pill-bg: rgba(74, 54, 40, 0.72);
+  --dv-open-dot: #f6c945;
+
+  --dv-veg: #2e7d32;
+  --dv-nonveg: #d32f2f;
+
+  /* Typography */
+  --dv-font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --dv-font-heading: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --dv-font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+
+  /* Dimensions & layering */
+  --dv-nav-height: 62px;
+  --dv-ticker-height: 32px;
+  --dv-z-bg: 0;
+  --dv-z-table: 10;
+  --dv-z-info: 20;
+  --dv-z-open-pill: 25;
+  --dv-z-nav: 40;
+  --dv-z-ticker: 45;
+  --dv-z-toast: 60;
+  --dv-z-splash: 100;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--dv-bg-corner);
+  color: var(--dv-white);
+  font-family: var(--dv-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,670 @@
+/* Hero Rotating Table composition — faithful to 01-hero-rotating-table.png & landing_page.mp4 */
+.dv-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 18% 28%, var(--dv-bg-top-left) 0%, var(--dv-bg-mid) 40%, var(--dv-bg-bottom) 74%, var(--dv-bg-corner) 100%);
+}
+
+/* Right-corner subtle vignette echoing reference frame */
+.dv-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--dv-z-bg);
+  background:
+    radial-gradient(circle at 96% 6%, rgba(36, 12, 4, 0.72) 0%, rgba(36, 12, 4, 0) 34%),
+    linear-gradient(180deg, rgba(40, 12, 5, 0.24) 0%, rgba(40, 12, 5, 0) 20%, rgba(32, 10, 4, 0.34) 100%);
+  pointer-events: none;
+}
+
+/* Left editorial dish info panel */
+.dv-hero__info {
+  position: relative;
+  z-index: var(--dv-z-info);
+  margin-left: clamp(24px, 5vw, 84px);
+  margin-top: 38px;
+  width: clamp(290px, 31vw, 450px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.dv-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dv-hero__eyebrow-rule {
+  width: 24px;
+  height: 1px;
+  background: rgba(255, 224, 186, 0.52);
+}
+
+.dv-hero__eyebrow-glyph {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dv-halo-orange);
+  line-height: 1;
+}
+
+.dv-hero__eyebrow-text {
+  font-family: var(--dv-font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 218, 0.84);
+  white-space: nowrap;
+}
+
+.dv-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-family: var(--dv-font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dv-hero__index {
+  color: var(--dv-white);
+}
+
+.dv-hero__index-muted {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.dv-hero__meta-line {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.dv-hero__category {
+  color: rgba(255, 214, 134, 0.88);
+}
+
+.dv-hero__title {
+  margin: 0;
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  font-size: clamp(3.35rem, 6.2vw, 5.7rem);
+  line-height: 0.92;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+}
+
+.dv-hero__title-line1 {
+  color: var(--dv-white);
+}
+
+.dv-hero__title-line2 {
+  color: var(--dv-yellow);
+}
+
+.dv-hero__desc {
+  margin: 18px 0 0;
+  max-width: 39ch;
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-weight: 400;
+  line-height: 1.54;
+  color: rgba(255, 240, 224, 0.86);
+}
+
+.dv-hero__purchase {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Authentic FSSAI veg / non-veg dietary indicator */
+.dv-diet {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1.5px solid var(--dv-nonveg);
+  background: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dv-diet::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dv-nonveg);
+}
+
+.dv-diet--veg {
+  border-color: var(--dv-veg);
+}
+
+.dv-diet--veg::after {
+  background: var(--dv-veg);
+}
+
+.dv-hero__price {
+  font-family: var(--dv-font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1;
+  color: var(--dv-white);
+  letter-spacing: 0.015em;
+}
+
+.dv-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--dv-white);
+  color: var(--dv-ink-dark);
+  font-family: var(--dv-font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(24, 6, 4, 0.28);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.dv-hero__cta:hover {
+  background: var(--dv-yellow-bright);
+  transform: translateY(-1px);
+}
+
+.dv-hero__cta:focus-visible {
+  outline: 2px solid var(--dv-yellow-bright);
+  outline-offset: 3px;
+}
+
+/* Arrow & pagination row */
+.dv-hero__pager {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dv-pager-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 186, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  color: rgba(255, 240, 224, 0.88);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dv-pager-btn:hover {
+  border-color: var(--dv-yellow-bright);
+  color: var(--dv-yellow-bright);
+  background: rgba(254, 213, 87, 0.1);
+}
+
+.dv-pager-btn:focus-visible {
+  outline: 2px solid var(--dv-yellow-bright);
+  outline-offset: 2px;
+}
+
+.dv-pager-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dv-pager-dot {
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 232, 198, 0.26);
+  transition: width 0.24s ease, background-color 0.24s ease;
+}
+
+.dv-pager-dot--active {
+  width: 38px;
+  height: 2.5px;
+  background: var(--dv-yellow-bright);
+}
+
+.dv-hero__hint {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--dv-font-heading);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 186, 0.62);
+}
+
+.dv-hero__hint-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 186, 0.48);
+  flex-shrink: 0;
+}
+
+/* Circular Cream Linen Table Stage */
+.dv-table-stage {
+  position: absolute;
+  inset: 0;
+  z-index: var(--dv-z-table);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Diameter and anchor calculated so curved left rim sits ~38% from left and active dish (180deg) sits cleanly right of text */
+.dv-table-anchor {
+  --table-d: clamp(760px, 140vh, 1460px);
+  --ring-r: calc(var(--table-d) * 0.308);
+  --dish-size: calc(var(--table-d) * 0.205);
+
+  position: absolute;
+  width: var(--table-d);
+  height: var(--table-d);
+  left: calc(93.5vw - var(--table-d) * 0.5);
+  top: calc(70% - var(--table-d) * 0.5);
+  transform-origin: center center;
+}
+
+.dv-table {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--dv-linen-base);
+  background-image:
+    radial-gradient(circle at 38% 30%, rgba(255, 248, 232, 0.34) 0%, rgba(220, 191, 157, 0.08) 54%, rgba(62, 30, 16, 0.34) 100%),
+    url('/assets/hero/optimized/linen.webp');
+  background-size: 100% 100%, 340px 340px;
+  background-repeat: no-repeat, repeat;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 245, 224, 0.28),
+    inset 0 0 42px rgba(68, 36, 18, 0.24),
+    -18px 26px 64px rgba(24, 8, 2, 0.58),
+    -4px 8px 18px rgba(24, 8, 2, 0.35);
+  will-change: transform;
+}
+
+/* Inner printed circle & curved editorial lettering (matching reference) */
+.dv-table__ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dv-table__dishes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Each independent dish wrapper placed strictly via polar math (--dish-angle) */
+.dv-dish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dish-size);
+  height: var(--dish-size);
+  margin-left: calc(var(--dish-size) * -0.5);
+  margin-top: calc(var(--dish-size) * -0.5);
+  transform:
+    rotate(var(--dish-angle))
+    translateX(var(--ring-r))
+    rotate(calc(var(--dish-angle) * -1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* Painterly circular brushstroke halo behind active dish only */
+.dv-dish__halo {
+  position: absolute;
+  width: 136%;
+  height: 136%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.dv-dish--active .dv-dish__halo {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+.dv-dish__plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(10px 14px 18px rgba(48, 22, 10, 0.36));
+  transition: transform 0.3s ease;
+}
+
+.dv-dish:hover .dv-dish__plate {
+  transform: scale(1.03);
+}
+
+.dv-dish--active .dv-dish__plate {
+  transform: scale(1.06);
+  filter: drop-shadow(12px 18px 24px rgba(42, 18, 8, 0.42));
+}
+
+/* Open Now pill bottom right */
+.dv-open-pill {
+  position: absolute;
+  right: clamp(18px, 4vw, 64px);
+  bottom: calc(var(--dv-ticker-height) + clamp(24px, 5vh, 52px));
+  z-index: var(--dv-z-open-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--dv-open-pill-bg);
+  border: 1px solid rgba(255, 232, 198, 0.16);
+  font-family: var(--dv-font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dv-white);
+}
+
+.dv-open-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dv-open-dot);
+  box-shadow: 0 0 10px rgba(246, 201, 69, 0.72);
+}
+
+.dv-open-pill__dot--closed {
+  background: #e57373;
+  box-shadow: none;
+}
+
+/* Persistent bottom ticker strip */
+.dv-ticker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--dv-z-ticker);
+  height: var(--dv-ticker-height);
+  background: var(--dv-ticker-bg);
+  border-top: 1px solid rgba(255, 210, 175, 0.16);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.dv-ticker__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: dv-marquee 34s linear infinite;
+}
+
+.dv-ticker:hover .dv-ticker__track {
+  animation-play-state: paused;
+}
+
+.dv-ticker__group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.dv-ticker__item {
+  font-family: var(--dv-font-heading);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 232, 0.94);
+  white-space: nowrap;
+}
+
+.dv-ticker__sep {
+  color: var(--dv-yellow-bright);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+@keyframes dv-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Large desktop refinement (1920x1080) */
+@media (min-width: 1680px) {
+  .dv-table-anchor {
+    --table-d: clamp(980px, 142vh, 1600px);
+    left: calc(92.5vw - var(--table-d) * 0.5);
+    top: calc(70% - var(--table-d) * 0.5);
+  }
+}
+
+/* Compact laptop (1366x768) */
+@media (max-height: 790px) and (min-width: 981px) {
+  .dv-hero__info {
+    margin-top: 44px;
+  }
+
+  .dv-hero__title {
+    font-size: clamp(3rem, 5.4vw, 4.6rem);
+  }
+
+  .dv-hero__desc {
+    margin-top: 12px;
+    font-size: 0.86rem;
+  }
+
+  .dv-hero__purchase {
+    margin-top: 18px;
+  }
+
+  .dv-hero__pager {
+    margin-top: 22px;
+  }
+
+  .dv-hero__hint {
+    margin-top: 14px;
+  }
+}
+
+/* Tablet portrait (768x1024) */
+@media (max-width: 980px) and (min-width: 601px) {
+  .dv-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 96px;
+  }
+
+  .dv-hero__info {
+    margin-left: 36px;
+    margin-top: 0;
+    width: min(560px, calc(100% - 72px));
+  }
+
+  .dv-hero__title {
+    font-size: clamp(3.2rem, 8.2vw, 4.6rem);
+  }
+
+  .dv-table-anchor {
+    --table-d: 820px;
+    --ring-r: calc(var(--table-d) * 0.305);
+    --dish-size: calc(var(--table-d) * 0.225);
+    left: calc(50vw - var(--table-d) * 0.5);
+    top: calc(58% - 10px);
+  }
+
+  .dv-open-pill {
+    right: 24px;
+    bottom: calc(var(--dv-ticker-height) + 18px);
+  }
+}
+
+/* Mobile (390x844 and narrow viewports) — matches mobile column in landing_page.mp4 */
+@media (max-width: 600px) {
+  .dv-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 78px;
+    min-height: 100svh;
+  }
+
+  .dv-hero__info {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 6px;
+    width: calc(100% - 40px);
+  }
+
+  .dv-hero__eyebrow {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .dv-hero__eyebrow-rule {
+    width: 16px;
+  }
+
+  .dv-hero__eyebrow-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+  }
+
+  .dv-hero__meta {
+    margin-bottom: 6px;
+    font-size: 0.6rem;
+  }
+
+  .dv-hero__title {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+    line-height: 0.93;
+  }
+
+  .dv-hero__desc {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    line-height: 1.44;
+    max-width: 34ch;
+  }
+
+  .dv-hero__purchase {
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  .dv-hero__price {
+    font-size: 1.5rem;
+  }
+
+  .dv-hero__cta {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 0.64rem;
+  }
+
+  .dv-hero__pager {
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  .dv-pager-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.84rem;
+  }
+
+  .dv-pager-dot {
+    width: 10px;
+  }
+
+  .dv-pager-dot--active {
+    width: 24px;
+  }
+
+  .dv-hero__hint {
+    margin-top: 10px;
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* Table positioned cleanly in lower half showing active dish prominently at 12 o'clock (-90deg via CSS offset) */
+  .dv-table-anchor {
+    --table-d: 580px;
+    --ring-r: calc(var(--table-d) * 0.302);
+    --dish-size: calc(var(--table-d) * 0.252);
+    left: calc(50vw - var(--table-d) * 0.5);
+    top: calc(64% - var(--table-d) * 0.16);
+  }
+
+  .dv-open-pill {
+    right: 14px;
+    bottom: calc(var(--dv-ticker-height) + 12px);
+    padding: 6px 12px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  :root {
+    --dv-ticker-height: 28px;
+  }
+
+  .dv-ticker__item {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-ticker__track {
+    animation: none;
+  }
+}

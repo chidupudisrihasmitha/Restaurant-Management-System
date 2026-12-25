@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Phase 0B Approved — Awaiting Approved Hero Assets for Phase 1A.**  
-> Foundation, deep reference verification, and GitHub integration are complete. No landing page, authentication, 3D scene, database schema, or ADS algorithm features are implemented yet.
+> **Current Status:** **Phase 1A Complete — Awaiting Review & Approval for Phase 1B.**  
+> Splash loader, floating navigation, asset optimization pipeline, and hero rotating table visual foundation (using 8 Indian signature dishes and temporary `DineVerse` branding) are implemented on `develop`. Interactive rotation/drag/ingredient animations and subsequent sections remain planned.
 
 ---
 
@@ -146,8 +146,8 @@ Health check endpoint: `GET http://127.0.0.1:8000/api/health` (also proxied thro
 - **Phase 0** — Project foundation *(Complete)*
 - **Phase 0A** — Deep reference audit and foundation verification *(Complete)*
 - **Phase 0B** — GitHub integration *(Approved & Complete)*
-- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Awaiting approved hero assets)*
-- **Phase 1B** — Interactive rotating dining table hero
+- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Complete — awaiting approval)*
+- **Phase 1B** — Interactive rotating dining table hero *(Planned next)*
 - **Phase 1C** — Set Your Own Table experience
 - **Phase 1D** — Kitchen video, combo cards, and expanding dining strips
 - **Phase 1E** — Scroll-driven 3D menu book and inline booking card
