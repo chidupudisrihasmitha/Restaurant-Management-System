@@ -69,3 +69,10 @@
 - **`current_implementation.mp4` is missing** from `references/`. Please supply it if a visual diff against the previous implementation recording is required.
 - **No actual source assets (GLBs, HDRIs, dish PNGs, kitchen MP4s)** are included in the reference repos—only documentation, credits/URLs, and screenshots. See `docs/ASSET_INVENTORY.md`.
 - **Note on video watermark:** Both `landing_page.mp4` and `table_booking.mp4` are social-media recordings containing creator overlays (`@genz.webdeveloper`) and framing text; UI structure should be modeled cleanly without copying any watermark overlays.
+
+---
+
+## 4. DineVerse Scope & Direct Indian Cuisine Direction (Phase 0B Update)
+
+- **Project Identity:** `DineVerse — Immersive 3D Dining and Smart Restaurant Management System` (temporary, configurable until Phase 7 branding approval).
+- **Content Strategy:** Generate Indian food assets, Indian spice/ingredient sprites, and Indian cooking videos directly from Phase 1A onward while keeping UI composition, section order, palette, typography, animations, and 3D architectural layout strictly faithful to the audited references.

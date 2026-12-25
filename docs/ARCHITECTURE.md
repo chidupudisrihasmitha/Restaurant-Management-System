@@ -1,8 +1,14 @@
-# Architecture Overview
+# Architecture Overview — DineVerse
+
+**Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
+**Course:** Advanced Data Structures (ADS)
 
 ## 1. High-Level Design
 
-The Restaurant Management System is structured as a decoupled full-stack application inside a single root Git repository:
+`DineVerse` is structured as a decoupled full-stack application inside a single root Git repository:
+
+- **Configurable Branding**: Restaurant-specific branding (name, logo, tagline, palette accents) must live in centralized configuration/data files so the temporary `DineVerse` identity can be swapped cleanly in Phase 7 without refactoring layouts.
+- **Direct Indian Cuisine Content / Strict Reference Fidelity**: Indian dishes, spices, and cooking videos are authored directly from Phase 1A onward while strictly preserving the reference UI composition, palette, typography, motion choreography, and 3D restaurant architecture (no redesign into traditional Indian architecture).
 
 - **`frontend/`**: Independent vanilla JavaScript + Vite client (default port `5173`).
 - **`backend/`**: Independent Python FastAPI REST API (default port `8000`) with dedicated `data_structures/` and `algorithms/` packages for ADS academic requirements and SQLite configured as the initial database (schema planned for Phase 5).

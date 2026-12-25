@@ -21,12 +21,14 @@ Per project rules:
 
 ## 2. How This Fresh Project Will Maintain Parity With the References
 
-Once `current_implementation.mp4` is supplied (if desired), a concrete side-by-side defect table will be added here. In the meantime, the fresh build enforces these non-negotiable quality guardrails derived directly from `references/`:
+Once `current_implementation.mp4` is supplied (if desired), a concrete side-by-side defect table will be added here. In the meantime, **DineVerse** enforces these non-negotiable quality and fidelity guardrails derived directly from `references/`:
 
-| Area | Reference Requirement | Guardrail for Fresh Build |
+| Area | Reference Requirement | Guardrail for DineVerse |
 |---|---|---|
-| **Landing Page Fidelity** | Top-down rotating table, drop-in pre-order, CSS 3D menu book, pinned cocktail reel with jelly ribbon, Fire & Steam drag wipe, bar nights marquee | Build each section strictly modular under `frontend/src/landing/` backed by a single data module |
+| **Landing Page Fidelity** | Top-down rotating table, drop-in pre-order, CSS 3D menu book, pinned cocktail reel with jelly ribbon, Fire & Steam drag wipe, bar nights marquee | Exact section order, composition, palette & interactions preserved; Indian food/video content authored directly without redesigning UI |
+| **Prohibited Substitutions** | Cinematic bespoke sections and authentic motion choreography | No generic redesigns, no ordinary card-based replacements, no unnecessary glassmorphism, no extra decorative containers, no simplified animations |
 | **Typography & Motion** | `Archivo Expanded` + `Anton`, zero-depth crisp flat menu pages, pre-cached scroll positions, smooth Lenis + GSAP ScrollTrigger sync | Avoid frame-by-frame layout thrashing and ensure crisp text at all scroll states |
-| **3D Realism** | Licensed GLB models (Sketchfab/Poly Haven), warm walnut/lime-plaster/flagstone palette, velvet without roughness map, Day/Sunset/Night moods, LUT + bloom + sun shafts | No primitive box-and-cylinder stand-ins without explicit approval; run automated place-setting overlap checks |
+| **3D Realism & Architecture** | Licensed GLB models (Sketchfab/Poly Haven), warm walnut/lime-plaster/flagstone palette, velvet without roughness map, Day/Sunset/Night moods, LUT + bloom + sun shafts | Preserve reference architectural environment (no Indian architectural redesign); no primitive stand-ins without approval |
+| **Branding** | Configurable identity | Use `DineVerse` as temporary identity only; keep branding configurable until Phase 7 approval |
 | **Performance** | `< 4 s` poster-first load at 50 Mbps, `meshopt` + `WebP` compression, instanced repeated objects, lazy HDRIs | Measure asset sizes and console errors at every phase |
 | **Guest Control** | Free-walk exploration with zero forced tours or arrival pop-ups | Seat picking & reservation ticket open only on user click |

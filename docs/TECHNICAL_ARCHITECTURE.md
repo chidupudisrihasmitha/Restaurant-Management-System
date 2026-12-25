@@ -1,4 +1,9 @@
-# Technical Architecture
+# Technical Architecture — DineVerse
+
+**Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
+**Course:** Advanced Data Structures (ADS)
+
+> **Branding & Fidelity Contract:** Keep restaurant brand name, logo paths, opening hours, and dish/menu content data-driven and replaceable (temporary name: `DineVerse`, finalized in Phase 7). Direct Indian cuisine content replaces source dish/video media only — frontend layout, colour palette, typography, motion choreography, and 3D venue architecture strictly match the reference specifications.
 
 ## 1. System Topology
 

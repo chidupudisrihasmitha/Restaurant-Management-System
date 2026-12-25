@@ -1,5 +1,8 @@
 # 3D Table Booking Breakdown
 
+> **DineVerse Strict Architectural Fidelity Contract (Phase 0B Update):**  
+> Preserve the reference 3D architecture, seating zones, furniture arrangement, materials, lighting, walkable camera controls, Day/Sunset/Night modes, seat selection, and reservation flow verbatim. Do **not** redesign the 3D restaurant into a traditional Indian architectural environment due to the Indian cuisine content direction.
+
 **Sources Verified:**
 - `references/table_booking.mp4` (`00:00` – `01:06`, laptop walkthrough recording)
 - `references/3d-table-booking-main/3d-table-booking-main/` (`README.md`, `docs/how-we-made-it.md`, `docs/recreation-prompts.md`, `docs/CREDITS.md`, `screenshots/sunset-01.png`–`sunset-11.png`)

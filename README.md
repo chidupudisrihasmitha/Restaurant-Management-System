@@ -1,8 +1,12 @@
-# Restaurant Management System
+# DineVerse — Immersive 3D Dining and Smart Restaurant Management System
 
-A full-stack Restaurant Management System combining a high-craft editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
+**Temporary Project Identity:** `DineVerse` *(actual restaurant brand name and logo are not finalized; branding remains configurable and replaceable)*  
+**Course:** Advanced Data Structures (ADS)
 
-> **Current Status:** **Phase 0B (GitHub Integration)** — Foundation, deep reference verification, and documentation are complete. No landing page, authentication, 3D scene, database schema, or ADS algorithm features are implemented yet.
+A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
+
+> **Current Status:** **Phase 0B Approved — Awaiting Approved Hero Assets for Phase 1A.**  
+> Foundation, deep reference verification, and GitHub integration are complete. No landing page, authentication, 3D scene, database schema, or ADS algorithm features are implemented yet.
 
 ---
 
@@ -15,6 +19,22 @@ The project is organized into independent `frontend/` and `backend/` application
 - **`docs/`**: Architecture specifications, implementation roadmap, foundation audit, and reference analysis summaries.
 
 Local third-party reference materials are intentionally excluded from this public repository via `.gitignore`.
+
+### Cuisine Strategy & Strict Reference Fidelity
+
+To avoid duplicate asset work, **Indian food assets, Indian spice/ingredient sprites, and Indian cooking videos** will be generated directly from the beginning (Phase 1A onward). This is strictly a **content change, not a UI redesign**:
+
+- Preserve the reference website's exact UI composition, section order, colour palette, typography, spacing, splash loader, navigation, rotating table, Set Your Own Table, kitchen video & combos, expanding dining strips, scroll-driven 3D menu book, inline booking card, horizontal beverage reel & SVG jelly ribbon, offers slider, night mood marquee, Fire & Steam split-video interaction, footer, responsive behaviour, and animation choreography.
+- Preserve the 3D booking reference's architectural layout, seating zones, furniture arrangement, materials, lighting, camera controls, walkable environment, Day/Sunset/Night modes, seat selection, and reservation flow (do **not** redesign the 3D venue into a traditional Indian architectural style).
+- **Proposed 8 Signature Indian Dishes (Hero Rotating Table):**
+  1. Hyderabadi Dum Biryani (`dish-biryani`)
+  2. Tandoori Chicken (`dish-tandoori`)
+  3. Butter Chicken (`dish-butterchicken`)
+  4. Paneer Tikka (`dish-paneer`)
+  5. Mutton Rogan Josh (`dish-mutton`)
+  6. Chicken 65 (`dish-chicken65`)
+  7. Dal Makhani (`dish-dal`)
+  8. Gulab Jamun (`dish-gulabjamun`)
 
 ---
 
@@ -125,8 +145,8 @@ Health check endpoint: `GET http://127.0.0.1:8000/api/health` (also proxied thro
 
 - **Phase 0** — Project foundation *(Complete)*
 - **Phase 0A** — Deep reference audit and foundation verification *(Complete)*
-- **Phase 0B** — GitHub integration *(Current)*
-- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition
+- **Phase 0B** — GitHub integration *(Approved & Complete)*
+- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Awaiting approved hero assets)*
 - **Phase 1B** — Interactive rotating dining table hero
 - **Phase 1C** — Set Your Own Table experience
 - **Phase 1D** — Kitchen video, combo cards, and expanding dining strips
@@ -139,7 +159,7 @@ Health check endpoint: `GET http://127.0.0.1:8000/api/health` (also proxied thro
 - **Phase 4** — Interactive 3D table booking
 - **Phase 5** — Python backend, SQLite, and ADS algorithms
 - **Phase 6** — Complete application integration
-- **Phase 7** — Indian restaurant transformation
+- **Phase 7** — Final restaurant branding and content refinement
 - **Phase 8** — Additional restaurant management features
 
 See [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md) for details.

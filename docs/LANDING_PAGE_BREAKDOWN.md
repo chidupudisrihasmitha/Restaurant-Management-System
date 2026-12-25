@@ -1,5 +1,10 @@
 # Landing Page Breakdown
 
+> **DineVerse Content Adaptation & Strict Fidelity Contract (Phase 0B Update):**  
+> This document preserves the factual breakdown of the original reference landing page below. In **DineVerse** (`Advanced Data Structures` project, temporary configurable branding), **Indian dishes, Indian spice/ingredient sprites, and Indian cooking videos** are used directly from Phase 1A onward — strictly as a **content swap, never a UI redesign**.  
+> All reference composition, section order, palette, typography, spacing, splash loader, navigation, rotating table mechanics, menu book, beverage reel + SVG jelly ribbon, offers slider, mood marquee, Fire & Steam split-video interaction, footer, responsive behaviour, and easing/timing are preserved verbatim.  
+> **Hero 8-dish Indian lineup:** `dish-biryani` (Hyderabadi Dum Biryani), `dish-tandoori` (Tandoori Chicken), `dish-butterchicken` (Butter Chicken), `dish-paneer` (Paneer Tikka), `dish-mutton` (Mutton Rogan Josh), `dish-chicken65` (Chicken 65), `dish-dal` (Dal Makhani), `dish-gulabjamun` (Gulab Jamun).
+
 **Sources Verified:**
 - `references/landing_page.mp4` (`00:00` – `01:04`, side-by-side Desktop + Mobile recording)
 - `references/restaurant-premium-main/restaurant-premium-main/` (`README.md`, `HOW-WE-MADE.md`, `PROMPTS.md`, `PSEUDOCODE.md`, `screenshots/01`–`09`)

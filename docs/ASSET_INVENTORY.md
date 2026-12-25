@@ -26,12 +26,28 @@ Every asset category required to faithfully recreate the landing page and 3D boo
 
 ## 2. Landing Page Assets (`frontend/src/landing/`)
 
+**Revised Strategy (Phase 0B Update):** Author **Indian food flat-lays, Indian spice/ingredient sprites, and Indian cooking videos** directly from Phase 1A onward to eliminate duplicate asset generation. Strictly maintain the reference camera angle (`90°` overhead), lighting direction (top-left soft daylight), consistent round stoneware tableware, transparent PNG alpha backgrounds (`1024×1024` + `512×512` fast-paint pairs), and seamless cream linen texture. Do **not** generate placeholder assets; each visual asset must be user-approved individually.
+
+### Proposed Eight Signature Indian Dishes (Hero Rotating Table)
+
+| # | Dish Name | Asset ID | Classification | Notes |
+|---:|---|---|---|---|
+| 1 | Hyderabadi Dum Biryani | `dish-biryani` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 2 | Tandoori Chicken | `dish-tandoori` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 3 | Butter Chicken | `dish-butterchicken` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 4 | Paneer Tikka | `dish-paneer` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 5 | Mutton Rogan Josh | `dish-mutton` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 6 | Chicken 65 | `dish-chicken65` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 7 | Dal Makhani | `dish-dal` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+| 8 | Gulab Jamun | `dish-gulabjamun` | Requires image generation | `1024×1024` alpha PNG master + `512×512` WebP pair |
+
 | Asset Group | Specific Items | Classification | Notes |
 |---|---|---|---|
-| **Food Flat-Lays (10)** | Seamless linen texture + 8 circular top-down dish PNGs (transparent alpha) + 1 loose ingredients sprite grid (`4×4`) | Requires image generation | Prompt specification documented in `references/restaurant-premium-main/restaurant-premium-main/PROMPTS.md` |
-| **Venue & Dining Photos** | 9 dining strip images, combo card photos (4), cocktail photos (8), bar night card photos (6+), menu chapter photos | Requires image generation | Or licensed restaurant photography converted to WebP |
-| **Kitchen Videos (3)** | Wok fire clip, dim sum steam clip, line cooks clip (+ poster frames + 540p mobile versions) | Requires video generation | Or licensed Pexels/stock footage converted to WebM/MP4 |
-| **Brand Logo & Icons** | Vector logo mark, veg/non-veg marks, decorative stamps | Requires image generation | Or custom SVG authoring |
+| **Linen Texture (1)** | Seamless tileable cream/beige woven linen | Requires image generation | Same `90°` flat-lit specification as reference; table rims built in CSS |
+| **Indian Spice & Ingredient Sprites (`props`)** | Loose Indian spices & garnishes in a `4×4` non-touching transparent grid (for hero dish burst animation) | Requires image generation | Final spice list to be approved individually before generation |
+| **Venue & Dining Photos** | 9 dining strip images, combo card photos (4), beverage/cocktail photos (8), bar night card photos (6+), menu chapter photos | Requires image generation | Indian culinary photography matching reference framing & lighting |
+| **Kitchen Videos (3)** | Indian cooking clips preserving reference framing, motion, composition & transitions (+ poster frames + 540p mobile versions) | Requires video generation | Or properly licensed footage converted to WebM/MP4 |
+| **Temporary / Final Brand Logo & Icons** | Configurable logo mark (`DineVerse` temporary identity), veg/non-veg marks, decorative stamps | Requires image generation | Final restaurant logo deferred until Phase 7 approval |
 
 ---
 
