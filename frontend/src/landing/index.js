@@ -2,18 +2,27 @@ import './styles/tokens.css';
 import './styles/splash.css';
 import './styles/nav.css';
 import './styles/hero.css';
+import './styles/buildTable.css';
+
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 import { HERO_ASSETS, HERO_DISHES, INGREDIENT_CATALOG } from './data/heroDishes.js';
 import { createSplashLoader, preloadCriticalAssets } from './components/splashLoader.js';
 import { createNavigation } from './components/navigation.js';
 import { createHeroSection } from './components/heroSection.js';
+import { createBuildTableSection } from './components/buildTableSection.js';
 import { createHeroController } from './animations/heroController.js';
 import { runHeroEntrance } from './animations/heroEntrance.js';
 
+gsap.registerPlugin(ScrollTrigger);
+
 /**
- * Phase 1B Landing module bootstrap.
+ * Landing module bootstrap (Phase 1A–1C).
  * Mounts splash loader, floating navigation, interactive rotating dining table hero,
- * dish-focus experience with 14 mapped Indian spice sprites, and persistent ticker.
+ * crimson marquee divider ticker, and Set Your Own Table interactive experience.
+ * Initializes a single Lenis instance synchronized with GSAP ScrollTrigger.
  */
 export function initLandingModule(mountEl) {
   if (!mountEl) {
@@ -32,7 +41,7 @@ export function initLandingModule(mountEl) {
     if (toastTimer) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toast.classList.remove('dv-toast--visible');
-    }, 2600);
+    }, 2900);
   }
 
   const splash = createSplashLoader();
@@ -41,9 +50,26 @@ export function initLandingModule(mountEl) {
   const controller = createHeroController(hero.refs, {
     updateDishAngles: hero.updateDishAngles,
   });
+  const buildTable = createBuildTableSection({ onToast: showToast });
 
   mountEl.innerHTML = '';
-  mountEl.append(nav.wrap, nav.drawer, hero.section, hero.ticker, toast, splash.el);
+  mountEl.append(nav.wrap, nav.drawer, hero.section, hero.ticker, buildTable.section, toast, splash.el);
+
+  // Single Lenis smooth-scroll instance synchronized with GSAP ScrollTrigger
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  let onTick = null;
+  if (!prefersReduced) {
+    lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    onTick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+  }
 
   const criticalUrls = [
     HERO_ASSETS.linen,
@@ -51,7 +77,6 @@ export function initLandingModule(mountEl) {
     ...HERO_DISHES.map((d) => d.imageSm),
   ];
 
-  // Background-preload all 14 ingredient sprites after hero entrance starts so focus clicks are instant
   function preloadIngredientSprites() {
     Object.values(INGREDIENT_CATALOG).forEach(({ src }) => {
       const img = new Image();
@@ -74,11 +99,12 @@ export function initLandingModule(mountEl) {
     revertEntrance = runHeroEntrance(mountEl);
     hero.upgradeHighResImages();
     preloadIngredientSprites();
+    ScrollTrigger.refresh();
   });
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1B.1',
+    phase: '1C',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],
@@ -91,15 +117,34 @@ export function initLandingModule(mountEl) {
     skipSplash: () => splash.dismiss(),
   };
 
+  window.__DINEVERSE_TABLE__ = {
+    addDish: (id) => buildTable.addDish(id),
+    decrementDish: (id) => buildTable.decrementDish(id),
+    clearTable: () => buildTable.clearTable(),
+    setCategory: (catId) => buildTable.setCategory(catId),
+    getOrder: () => buildTable.getOrder(),
+    getActiveCategory: () => buildTable.getActiveCategory(),
+    getVisiblePlateCount: () => buildTable.getVisiblePlateCount(),
+    scrollTo: () => {
+      const y = buildTable.section.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    },
+  };
+
   return function destroyLandingModule() {
     disposed = true;
     if (toastTimer) window.clearTimeout(toastTimer);
+    if (onTick) gsap.ticker.remove(onTick);
+    if (lenis) lenis.destroy();
     revertEntrance();
     controller.destroy();
+    buildTable.destroy();
     splash.destroy();
     nav.destroy();
     hero.destroy();
     toast.remove();
     delete window.__DINEVERSE_HERO__;
+    delete window.__DINEVERSE_TABLE__;
   };
 }

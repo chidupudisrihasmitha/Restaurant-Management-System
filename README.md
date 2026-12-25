@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Phase 1B.1 Complete — Awaiting Manual Visual Approval for Phase 1C.**  
-> Splash loader, floating navigation, asset pipeline, interactive rotating dining table hero (8 Indian signature dishes, shortest-path rotation, angular drag inertia, zero-blank cross-mask text reveals, warm golden-linen dish focus, organic curved spice constellations across 14 extracted sprites, and `113.7 FPS` rotation) are live on `develop`. Subsequent landing sections, auth, 3D scene, SQLite, and ADS modules remain planned.
+> **Current Status:** **Phase 1C Complete — Awaiting Manual Visual Approval for Phase 1D.**  
+> Splash loader, floating navigation, interactive rotating dining table hero (8 Indian signature dishes, shortest-path rotation, angular drag inertia, warm golden-linen dish focus, 14 extracted spice sprites), and the **Set Your Own Table** interactive experience (20 real Indian dishes across 5 categories, curved flying plate placement at `108.5 FPS`, deterministic table layouts with overflow handling, notched/perforated paper receipt, and `sessionStorage` persistence) are live on `develop`. Subsequent landing sections, auth, 3D scene, SQLite, and ADS modules remain planned.
 
 ---
 
