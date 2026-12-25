@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Phase 1A Complete — Awaiting Review & Approval for Phase 1B.**  
-> Splash loader, floating navigation, asset optimization pipeline, and hero rotating table visual foundation (using 8 Indian signature dishes and temporary `DineVerse` branding) are implemented on `develop`. Interactive rotation/drag/ingredient animations and subsequent sections remain planned.
+> **Current Status:** **Phase 1B Complete — Awaiting Review & Approval for Phase 1C.**  
+> Splash loader, floating navigation, asset optimization pipeline, interactive rotating dining table hero (8 Indian signature dishes, shortest-path rotation, angular drag with inertia, masked transitions, non-modal dish-focus zoom, and 14 dish-mapped flying spice sprites) are implemented on `develop`. Subsequent landing sections, auth, 3D scene, SQLite, and ADS modules remain planned.
 
 ---
 
@@ -146,9 +146,9 @@ Health check endpoint: `GET http://127.0.0.1:8000/api/health` (also proxied thro
 - **Phase 0** — Project foundation *(Complete)*
 - **Phase 0A** — Deep reference audit and foundation verification *(Complete)*
 - **Phase 0B** — GitHub integration *(Approved & Complete)*
-- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Complete — awaiting approval)*
-- **Phase 1B** — Interactive rotating dining table hero *(Planned next)*
-- **Phase 1C** — Set Your Own Table experience
+- **Phase 1A** — Landing page visual foundation, asset planning, splash loader, navigation, and hero composition *(Approved)*
+- **Phase 1B** — Interactive rotating dining table hero *(Complete — awaiting approval)*
+- **Phase 1C** — Set Your Own Table experience *(Planned next)*
 - **Phase 1D** — Kitchen video, combo cards, and expanding dining strips
 - **Phase 1E** — Scroll-driven 3D menu book and inline booking card
 - **Phase 1F** — Cocktail reel, jelly ribbon, offers slider, and night mood marquee

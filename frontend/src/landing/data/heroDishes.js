@@ -1,10 +1,8 @@
 /**
- * Centralized hero asset paths and signature Indian dish metadata.
+ * Centralized hero asset paths, 14 extracted Indian spice/ingredient sprites,
+ * and authoritative metadata for all 8 signature Indian dishes.
  *
- * NOTE: Descriptions, prices, and accent hues below are PROVISIONAL sample content
- * pending final menu curation and branding approval in Phase 7.
- * All image paths point to optimized non-destructive variants generated from
- * approved master files in frontend/public/assets/hero/.
+ * NOTE: Descriptions and prices are provisional sample content pending Phase 7 approval.
  */
 
 export const HERO_ASSETS = Object.freeze({
@@ -12,6 +10,23 @@ export const HERO_ASSETS = Object.freeze({
   linenSm: '/assets/hero/optimized/linen-sm.webp',
   brushHalo: '/assets/hero/optimized/brush-halo.webp',
   propsBase: '/assets/hero/optimized/props',
+});
+
+export const INGREDIENT_CATALOG = Object.freeze({
+  'dried-red-chilli': { label: 'Dried Red Chilli', src: `${HERO_ASSETS.propsBase}/dried-red-chilli.webp` },
+  'green-chilli': { label: 'Green Chilli', src: `${HERO_ASSETS.propsBase}/green-chilli.webp` },
+  garlic: { label: 'Garlic', src: `${HERO_ASSETS.propsBase}/garlic.webp` },
+  ginger: { label: 'Ginger', src: `${HERO_ASSETS.propsBase}/ginger.webp` },
+  'star-anise': { label: 'Star Anise', src: `${HERO_ASSETS.propsBase}/star-anise.webp` },
+  cinnamon: { label: 'Cinnamon', src: `${HERO_ASSETS.propsBase}/cinnamon.webp` },
+  cardamom: { label: 'Cardamom', src: `${HERO_ASSETS.propsBase}/cardamom.webp` },
+  coriander: { label: 'Coriander', src: `${HERO_ASSETS.propsBase}/coriander.webp` },
+  mint: { label: 'Fresh Mint', src: `${HERO_ASSETS.propsBase}/mint.webp` },
+  'curry-leaves': { label: 'Curry Leaves', src: `${HERO_ASSETS.propsBase}/curry-leaves.webp` },
+  lemon: { label: 'Charred Lemon', src: `${HERO_ASSETS.propsBase}/lemon.webp` },
+  'red-onion': { label: 'Red Onion', src: `${HERO_ASSETS.propsBase}/red-onion.webp` },
+  'saffron': { label: 'Saffron', src: `${HERO_ASSETS.propsBase}/saffron.webp` },
+  pistachios: { label: 'Pistachios', src: `${HERO_ASSETS.propsBase}/pistachios.webp` },
 });
 
 export const HERO_DISHES = Object.freeze([
@@ -24,14 +39,17 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Hyderabadi Chicken Dum Biryani',
     description:
       'Long-grain saffron basmati slow-sealed over spiced chicken, caramelised onions, fresh mint and whole garam masala.',
+    notes: 'aromatic · saffron · slow-sealed · royal',
     price: 645,
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-biryani-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-biryani.webp',
-    bgAccent: '#6D2B0E',
-    haloAccent: '#E26A2C',
-    isProvisionalCopy: true,
-    ingredients: ['saffron', 'star-anise', 'cardamom', 'mint', 'coriander'],
+    bgGlow: '#8B3F18',
+    bgTop: '#6E2F12',
+    bgMid: '#63260D',
+    bgDeep: '#4B1B09',
+    haloFilter: 'saturate(1.25) contrast(1.06) hue-rotate(6deg)',
+    ingredients: ['saffron', 'mint', 'cardamom', 'cinnamon', 'star-anise'],
   },
   {
     id: 'dish-tandoori',
@@ -42,13 +60,16 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Tandoori Chicken',
     description:
       'Char-roasted bone-in chicken marinated overnight in hung curd, Kashmiri chilli, roasted spices and charred lemon.',
+    notes: 'smoky · charred · bold spice · tangy',
     price: 595,
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-tandoori-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-tandoori.webp',
-    bgAccent: '#6E2212',
-    haloAccent: '#E85D2A',
-    isProvisionalCopy: true,
+    bgGlow: '#912D16',
+    bgTop: '#762012',
+    bgMid: '#661A0E',
+    bgDeep: '#4A1109',
+    haloFilter: 'saturate(1.32) contrast(1.08) hue-rotate(-8deg)',
     ingredients: ['dried-red-chilli', 'lemon', 'red-onion', 'mint', 'coriander'],
   },
   {
@@ -60,14 +81,17 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Butter Chicken',
     description:
       'Tandoor-seared chicken simmered in velvety heirloom tomato-butter makhani gravy with kasuri methi and cream.',
+    notes: 'velvety · rich · smoky tomato · classic',
     price: 625,
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-butterchicken-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-butterchicken.webp',
-    bgAccent: '#782B0E',
-    haloAccent: '#EA6E28',
-    isProvisionalCopy: true,
-    ingredients: ['dried-red-chilli', 'ginger', 'garlic', 'cinnamon', 'coriander'],
+    bgGlow: '#963C14',
+    bgTop: '#7B3010',
+    bgMid: '#6B280D',
+    bgDeep: '#4F1C08',
+    haloFilter: 'saturate(1.28) contrast(1.08) hue-rotate(0deg)',
+    ingredients: ['dried-red-chilli', 'garlic', 'ginger', 'cinnamon', 'coriander'],
   },
   {
     id: 'dish-paneer',
@@ -78,32 +102,38 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Paneer Tikka',
     description:
       'Hand-cut cottage cheese cubes blistered over live coals with bell peppers, red onion, mint and roasted cumin.',
+    notes: 'char-kissed · herbaceous · savoury · crisp',
     price: 495,
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-paneer-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-paneer.webp',
-    bgAccent: '#64310D',
-    haloAccent: '#D98C26',
-    isProvisionalCopy: true,
-    ingredients: ['lemon', 'red-onion', 'mint', 'coriander', 'green-chilli'],
+    bgGlow: '#824312',
+    bgTop: '#67330E',
+    bgMid: '#592B0B',
+    bgDeep: '#401E08',
+    haloFilter: 'saturate(1.24) contrast(1.06) hue-rotate(16deg)',
+    ingredients: ['lemon', 'red-onion', 'green-chilli', 'mint', 'coriander'],
   },
   {
     id: 'dish-mutton',
     indexLabel: '05',
     category: 'SLOW BRAISED',
     titleLine1: 'MUTTON',
-    titleLine2: 'ROGAN JOSH',
-    fullName: 'Mutton Rogan Josh',
+    titleLine2: 'CURRY',
+    fullName: 'Mutton Curry',
     description:
-      'Kashmiri-style braised lamb shanks in aromatic Kashmiri chilli oil with black cardamom, cinnamon and ginger.',
+      'Bone-in lamb slow-braised in aromatic Kashmiri chilli oil with black cardamom, cinnamon bark, garlic and ginger.',
+    notes: 'deep · warming · slow-braised · aromatic',
     price: 795,
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-mutton-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-mutton.webp',
-    bgAccent: '#6A1912',
-    haloAccent: '#D94326',
-    isProvisionalCopy: true,
-    ingredients: ['cinnamon', 'cardamom', 'dried-red-chilli', 'garlic', 'coriander'],
+    bgGlow: '#872216',
+    bgTop: '#6C1A12',
+    bgMid: '#5E150E',
+    bgDeep: '#430D09',
+    haloFilter: 'saturate(1.38) contrast(1.1) hue-rotate(-14deg)',
+    ingredients: ['dried-red-chilli', 'cardamom', 'cinnamon', 'garlic', 'coriander'],
   },
   {
     id: 'dish-chicken65',
@@ -114,13 +144,16 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Chicken 65',
     description:
       'Crisp Southern-spiced chicken morsels tossed with blistered curry leaves, green chillies, red onion rings and lime.',
+    notes: 'fiery · crunchy · tempered · zesty',
     price: 475,
     dietary: 'non-veg',
     imageSm: '/assets/hero/optimized/dishes/dish-chicken65-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-chicken65.webp',
-    bgAccent: '#6C1E10',
-    haloAccent: '#E05224',
-    isProvisionalCopy: true,
+    bgGlow: '#8E2814',
+    bgTop: '#721E10',
+    bgMid: '#63190D',
+    bgDeep: '#461008',
+    haloFilter: 'saturate(1.35) contrast(1.08) hue-rotate(-10deg)',
     ingredients: ['curry-leaves', 'green-chilli', 'red-onion', 'lemon', 'garlic'],
   },
   {
@@ -131,15 +164,18 @@ export const HERO_DISHES = Object.freeze([
     titleLine2: 'MAKHANI',
     fullName: 'Dal Makhani',
     description:
-      'Whole black urad lentils slow-simmered overnight over gentle embers with white butter, ginger and fresh cream.',
+      'Whole black urad lentils slow-simmered overnight over gentle embers with cultured butter, ginger and fresh cream.',
+    notes: 'creamy · earthy · overnight · comforting',
     price: 445,
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-dal-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-dal.webp',
-    bgAccent: '#58240E',
-    haloAccent: '#C97B2E',
-    isProvisionalCopy: true,
-    ingredients: ['ginger', 'garlic', 'cardamom', 'coriander', 'cinnamon'],
+    bgGlow: '#783416',
+    bgTop: '#5E2710',
+    bgMid: '#51210D',
+    bgDeep: '#3A1608',
+    haloFilter: 'saturate(1.18) contrast(1.06) hue-rotate(12deg)',
+    ingredients: ['ginger', 'garlic', 'cardamom', 'cinnamon', 'coriander'],
   },
   {
     id: 'dish-gulabjamun',
@@ -150,13 +186,16 @@ export const HERO_DISHES = Object.freeze([
     fullName: 'Gulab Jamun',
     description:
       'Warm khoya dumplings steeped in cardamom-rose saffron syrup, finished with slivered green pistachios and petals.',
+    notes: 'warm · floral · saffron syrup · indulgent',
     price: 345,
     dietary: 'veg',
     imageSm: '/assets/hero/optimized/dishes/dish-gulabjamun-sm.webp',
     imageLg: '/assets/hero/optimized/dishes/dish-gulabjamun.webp',
-    bgAccent: '#5E2610',
-    haloAccent: '#D99226',
-    isProvisionalCopy: true,
+    bgGlow: '#843818',
+    bgTop: '#662814',
+    bgMid: '#572110',
+    bgDeep: '#3D150A',
+    haloFilter: 'saturate(1.22) contrast(1.06) hue-rotate(20deg)',
     ingredients: ['saffron', 'pistachios', 'cardamom'],
   },
 ]);

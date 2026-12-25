@@ -110,13 +110,12 @@ def main() -> None:
     alpha = gaussian_filter(alpha, sigma=0.55)
     # Fine subtle granulation matching acrylic on woven linen
     grain = gaussian_filter(rng.standard_normal((size, size)).astype(np.float32), sigma=0.9)
-    alpha = np.clip(alpha * (0.94 + 0.08 * grain), 0, 1)
+    alpha = np.clip(alpha * (0.98 + 0.09 * grain), 0, 1)
 
-    # Rich warm painted orange palette sampled from reference (mean ~224, 103, 31)
-    # Deeper terracotta pigment wet-edges + vibrant tangerine stroke body
-    deep = np.array([178.0, 56.0, 12.0], dtype=np.float32)
-    base = np.array([224.0, 96.0, 22.0], dtype=np.float32)
-    bright = np.array([242.0, 126.0, 38.0], dtype=np.float32)
+    # Rich vibrant painted orange palette matched closely to reference acrylic stroke
+    deep = np.array([186.0, 52.0, 8.0], dtype=np.float32)
+    base = np.array([234.0, 94.0, 14.0], dtype=np.float32)
+    bright = np.array([250.0, 128.0, 28.0], dtype=np.float32)
 
     tone = np.clip(pigment + 0.14 * bristle_2, 0, 1)[:, :, None]
     rgb = np.where(

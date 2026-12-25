@@ -2,12 +2,10 @@ import { BRAND_CONFIG, getOpeningStatus } from '../../shared/brandConfig.js';
 import { HERO_ASSETS, HERO_DISHES, INITIAL_DISH_INDEX } from '../data/heroDishes.js';
 
 /**
- * Hero Rotating Table composition (Phase 1A.1 — reference-fitted geometry).
- * Active dish angle on desktop = 216.7deg (circle-fit from 01-hero-rotating-table.png).
- * Mobile/tablet uses 270deg (12 o'clock facing the headline block above).
- * Full drag, rotation, dish-focus, and flying ingredient bursts remain in Phase 1B.
+ * Builds the Hero Rotating Table DOM once (zero DOM reconstruction during interaction).
+ * Returns structured refs for heroController.js and heroEntrance.js.
  */
-export function createHeroSection({ onToast }) {
+export function createHeroSection() {
   const activeDish = HERO_DISHES[INITIAL_DISH_INDEX];
   const opening = getOpeningStatus();
   const isCompactViewport = () => window.matchMedia('(max-width: 980px)').matches;
@@ -19,8 +17,15 @@ export function createHeroSection({ onToast }) {
   section.setAttribute('aria-label', `${BRAND_CONFIG.name} signature dishes showcase`);
 
   const dotsHtml = HERO_DISHES.map(
-    (_, i) =>
-      `<span class="dv-pager-dot${i === INITIAL_DISH_INDEX ? ' dv-pager-dot--active' : ''}" data-dot-index="${i}" aria-hidden="true"></span>`
+    (dish, i) =>
+      `<button
+        type="button"
+        class="dv-pager-dot${i === INITIAL_DISH_INDEX ? ' dv-pager-dot--active' : ''}"
+        data-dot-index="${i}"
+        role="tab"
+        aria-selected="${i === INITIAL_DISH_INDEX}"
+        aria-label="Show ${dish.fullName}"
+      ></button>`
   ).join('');
 
   const dishesHtml = HERO_DISHES.map((dish, i) => {
@@ -33,29 +38,54 @@ export function createHeroSection({ onToast }) {
         data-dish-index="${i}"
         style="--dish-angle: ${angle}deg;"
         role="button"
-        tabindex="0"
+        tabindex="${isActive ? 0 : -1}"
         aria-label="${dish.fullName}, ${BRAND_CONFIG.currency}${dish.price}"
       >
-        ${
-          isActive
-            ? `<img class="dv-dish__halo-img" src="${HERO_ASSETS.brushHalo}" alt="" aria-hidden="true" width="800" height="800" decoding="async" draggable="false" />`
-            : ''
-        }
-        <img
-          class="dv-dish__plate"
-          src="${dish.imageSm}"
-          data-hi-res="${dish.imageLg}"
-          alt="${dish.fullName}"
-          width="512"
-          height="512"
-          loading="${i <= 2 || i === HERO_DISHES.length - 1 ? 'eager' : 'lazy'}"
-          decoding="async"
-          draggable="false"
-        />
+        <div class="dv-dish__upright" data-upright>
+          <img
+            class="dv-dish__halo-img"
+            src="${HERO_ASSETS.brushHalo}"
+            alt=""
+            aria-hidden="true"
+            width="800"
+            height="800"
+            decoding="async"
+            draggable="false"
+            style="filter: ${dish.haloFilter};"
+          />
+          <img
+            class="dv-dish__plate"
+            src="${dish.imageSm}"
+            data-hi-res="${dish.imageLg}"
+            alt="${dish.fullName}"
+            width="512"
+            height="512"
+            loading="eager"
+            decoding="async"
+            draggable="false"
+          />
+        </div>
       </div>`;
   }).join('');
 
+  // Reusable 6-slot flying ingredient layer (no DOM thrashing on dish focus!)
+  const ingSlotsHtml = Array.from(
+    { length: 6 },
+    (_, i) => `
+      <div class="dv-ing-item" data-ing-slot="${i}" aria-hidden="true">
+        <img class="dv-ing-item__img" src="" alt="" width="160" height="160" decoding="async" draggable="false" />
+        <span class="dv-ing-item__label"></span>
+      </div>`
+  ).join('');
+
+  const lineSlotsHtml = Array.from(
+    { length: 6 },
+    (_, i) => `<line class="dv-ing-line" data-line-slot="${i}" x1="0" y1="0" x2="0" y2="0" />`
+  ).join('');
+
   section.innerHTML = `
+    <div class="dv-focus-scrim" data-focus-scrim aria-hidden="true"></div>
+
     <div class="dv-hero__info" data-hero-info>
       <div class="dv-hero__eyebrow" data-hero-reveal>
         <span class="dv-hero__eyebrow-rule" aria-hidden="true"></span>
@@ -64,28 +94,33 @@ export function createHeroSection({ onToast }) {
       </div>
 
       <div class="dv-hero__meta" data-hero-reveal>
-        <span class="dv-hero__index">${activeDish.indexLabel} <span class="dv-hero__index-muted">/ 0${HERO_DISHES.length}</span></span>
+        <span class="dv-mask"><span class="dv-mask-inner" data-field="index">${activeDish.indexLabel} <span class="dv-hero__index-muted">/ 0${HERO_DISHES.length}</span></span></span>
         <span class="dv-hero__meta-line" aria-hidden="true"></span>
-        <span class="dv-hero__category">${activeDish.category}</span>
+        <span class="dv-mask"><span class="dv-mask-inner dv-hero__category" data-field="category">${activeDish.category}</span></span>
       </div>
 
       <h1 class="dv-hero__title" data-hero-reveal>
-        <span class="dv-hero__title-line1">${activeDish.titleLine1}</span>
-        <span class="dv-hero__title-line2">${activeDish.titleLine2}</span>
+        <span class="dv-mask"><span class="dv-mask-inner dv-hero__title-line1" data-field="title1">${activeDish.titleLine1}</span></span>
+        <span class="dv-mask"><span class="dv-mask-inner dv-hero__title-line2" data-field="title2">${activeDish.titleLine2}</span></span>
       </h1>
 
-      <p class="dv-hero__desc" data-hero-reveal>${activeDish.description}</p>
+      <p class="dv-hero__desc" data-hero-reveal>
+        <span class="dv-mask"><span class="dv-mask-inner" data-field="desc">${activeDish.description}</span></span>
+      </p>
+
+      <div class="dv-hero__notes" data-field="notes">${activeDish.notes}</div>
 
       <div class="dv-hero__purchase" data-hero-reveal>
         <span
           class="dv-diet${activeDish.dietary === 'veg' ? ' dv-diet--veg' : ''}"
+          data-field="diet"
           title="${activeDish.dietary === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"
           aria-label="${activeDish.dietary === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"
         ></span>
-        <span class="dv-hero__price">${BRAND_CONFIG.currency}${activeDish.price}</span>
-        <button type="button" class="dv-hero__cta" data-hero-action="view-dish">
-          <span>VIEW THE DISH</span>
-          <span aria-hidden="true">→</span>
+        <span class="dv-mask"><span class="dv-mask-inner dv-hero__price" data-field="price">${BRAND_CONFIG.currency}${activeDish.price}</span></span>
+        <button type="button" class="dv-hero__cta" data-hero-action="view-dish" aria-expanded="false">
+          <span data-field="ctaLabel">VIEW THE DISH</span>
+          <span aria-hidden="true" data-field="ctaArrow">→</span>
         </button>
       </div>
 
@@ -101,7 +136,7 @@ export function createHeroSection({ onToast }) {
       </div>
     </div>
 
-    <div class="dv-table-stage" aria-label="Circular dining table displaying eight signature Indian dishes">
+    <div class="dv-table-stage" aria-label="Interactive circular dining table displaying eight signature Indian dishes">
       <div class="dv-table-anchor" data-hero-table-anchor>
         <div class="dv-table" data-hero-table>
           <svg class="dv-table__ring-svg" viewBox="0 0 1000 1000" aria-hidden="true">
@@ -111,12 +146,12 @@ export function createHeroSection({ onToast }) {
                 d="M 500,500 m -176,0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0"
               />
             </defs>
-            <circle cx="500" cy="500" r="218" fill="none" stroke="rgba(96, 62, 38, 0.16)" stroke-width="1.4"/>
-            <circle cx="500" cy="500" r="154" fill="none" stroke="rgba(96, 62, 38, 0.14)" stroke-width="1.4"/>
+            <circle cx="500" cy="500" r="218" fill="none" stroke="rgba(96, 62, 38, 0.13)" stroke-width="1.2"/>
+            <circle cx="500" cy="500" r="154" fill="none" stroke="rgba(96, 62, 38, 0.11)" stroke-width="1.2"/>
             <text
-              fill="rgba(92, 58, 36, 0.34)"
+              fill="rgba(92, 58, 36, 0.25)"
               font-family="Anton, Archivo, Arial, sans-serif"
-              font-size="38"
+              font-size="36"
               letter-spacing="4"
             >
               <textPath href="#dvTableTextRing" startOffset="8%">
@@ -129,6 +164,20 @@ export function createHeroSection({ onToast }) {
       </div>
     </div>
 
+    <div class="dv-focus-stage" data-focus-stage aria-hidden="true">
+      <svg class="dv-focus-lines" data-focus-lines aria-hidden="true">${lineSlotsHtml}</svg>
+      <div class="dv-focus-ingredients" data-focus-ingredients>${ingSlotsHtml}</div>
+      <div class="dv-focus-plate-wrap" data-focus-plate-wrap>
+        <img class="dv-focus-halo" data-focus-halo src="${HERO_ASSETS.brushHalo}" alt="" width="800" height="800" decoding="async" draggable="false" />
+        <img class="dv-focus-plate" data-focus-plate src="${activeDish.imageLg}" alt="${activeDish.fullName}" width="1024" height="1024" decoding="async" draggable="false" />
+      </div>
+    </div>
+
+    <button type="button" class="dv-focus-close" data-hero-action="close-focus" aria-label="Close dish view">
+      <span aria-hidden="true">←</span>
+      <span>BACK TO TABLE</span>
+    </button>
+
     <div class="dv-open-pill" role="status" aria-live="polite">
       <span class="dv-open-pill__dot${opening.isOpen ? '' : ' dv-open-pill__dot--closed'}" aria-hidden="true"></span>
       <span>${opening.label}</span>
@@ -136,6 +185,9 @@ export function createHeroSection({ onToast }) {
   `;
 
   const dishNodes = [...section.querySelectorAll('.dv-dish')];
+  const uprightNodes = [...section.querySelectorAll('[data-upright]')];
+  const dotNodes = [...section.querySelectorAll('.dv-pager-dot')];
+
   function updateDishAngles() {
     const offset = activeAngleOffset();
     dishNodes.forEach((node, i) => {
@@ -169,35 +221,6 @@ export function createHeroSection({ onToast }) {
     });
   }
 
-  function handleClick(event) {
-    const btn = event.target.closest('[data-hero-action]');
-    if (btn) {
-      const action = btn.dataset.heroAction;
-      if (action === 'view-dish') {
-        onToast('Dish focus & spice-ingredient reveal unlock in Phase 1B.');
-      } else {
-        onToast('Interactive rotating table controls unlock in Phase 1B.');
-      }
-      return;
-    }
-
-    const dishEl = event.target.closest('.dv-dish');
-    if (dishEl) {
-      onToast('Drag-to-rotate and dish focus animations unlock in Phase 1B.');
-    }
-  }
-
-  function handleKeyDown(event) {
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('dv-dish')) {
-      event.preventDefault();
-      onToast('Drag-to-rotate and dish focus animations unlock in Phase 1B.');
-    }
-  }
-
-  section.addEventListener('click', handleClick);
-  section.addEventListener('keydown', handleKeyDown);
-  window.addEventListener('resize', updateDishAngles);
-
   const ticker = document.createElement('div');
   ticker.className = 'dv-ticker';
   ticker.setAttribute('aria-hidden', 'true');
@@ -211,11 +234,39 @@ export function createHeroSection({ onToast }) {
     </div>
   `;
 
+  const refs = {
+    section,
+    ticker,
+    scrim: section.querySelector('[data-focus-scrim]'),
+    tableAnchor: section.querySelector('[data-hero-table-anchor]'),
+    table: section.querySelector('[data-hero-table]'),
+    dishNodes,
+    uprightNodes,
+    dotNodes,
+    ctaBtn: section.querySelector('[data-hero-action="view-dish"]'),
+    focusStage: section.querySelector('[data-focus-stage]'),
+    focusPlateWrap: section.querySelector('[data-focus-plate-wrap]'),
+    focusPlate: section.querySelector('[data-focus-plate]'),
+    focusHalo: section.querySelector('[data-focus-halo]'),
+    focusLines: section.querySelector('[data-focus-lines]'),
+    ingSlots: [...section.querySelectorAll('[data-ing-slot]')],
+    lineSlots: [...section.querySelectorAll('[data-line-slot]')],
+    fields: {
+      index: section.querySelector('[data-field="index"]'),
+      category: section.querySelector('[data-field="category"]'),
+      title1: section.querySelector('[data-field="title1"]'),
+      title2: section.querySelector('[data-field="title2"]'),
+      desc: section.querySelector('[data-field="desc"]'),
+      notes: section.querySelector('[data-field="notes"]'),
+      diet: section.querySelector('[data-field="diet"]'),
+      price: section.querySelector('[data-field="price"]'),
+      ctaLabel: section.querySelector('[data-field="ctaLabel"]'),
+      ctaArrow: section.querySelector('[data-field="ctaArrow"]'),
+    },
+  };
+
   function destroy() {
     disposed = true;
-    section.removeEventListener('click', handleClick);
-    section.removeEventListener('keydown', handleKeyDown);
-    window.removeEventListener('resize', updateDishAngles);
     section.remove();
     ticker.remove();
   }
@@ -223,6 +274,8 @@ export function createHeroSection({ onToast }) {
   return {
     section,
     ticker,
+    refs,
+    updateDishAngles,
     upgradeHighResImages,
     getUpgradedCount: () => upgradedCount,
     destroy,
