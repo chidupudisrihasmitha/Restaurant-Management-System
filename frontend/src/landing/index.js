@@ -78,7 +78,7 @@ export function initLandingModule(mountEl) {
 
   // Read-only & QA verification hooks
   window.__DINEVERSE_HERO__ = {
-    phase: '1B',
+    phase: '1B.1',
     dishCount: HERO_DISHES.length,
     getState: () => controller.getState(),
     getActiveDish: () => HERO_DISHES[controller.getState().activeIndex],

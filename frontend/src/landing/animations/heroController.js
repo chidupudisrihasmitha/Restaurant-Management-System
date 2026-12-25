@@ -3,7 +3,7 @@ import { BRAND_CONFIG } from '../../shared/brandConfig.js';
 import { HERO_DISHES, INGREDIENT_CATALOG } from '../data/heroDishes.js';
 
 const DISH_COUNT = HERO_DISHES.length;
-const STEP_DEG = 360 / DISH_COUNT; // 45 deg
+const STEP_DEG = 360 / DISH_COUNT;
 
 function wrapIndex(i) {
   return ((i % DISH_COUNT) + DISH_COUNT) % DISH_COUNT;
@@ -14,16 +14,15 @@ function shortestDelta(fromDeg, toDeg) {
 }
 
 /**
- * Authoritative Phase 1B Interactive Hero Controller.
+ * Phase 1B.1 Interactive Hero Controller.
  *
- * Manages:
- *  - Single source of truth state (activeIndex, tableAngle, isFocused, isDragging)
- *  - Continuous shortest-path table rotation + upright plate counter-rotation
- *  - Angular pointer/touch drag around table center with velocity inertia & snap
- *  - Click-vs-drag discrimination (> 7px movement suppresses accidental click/focus)
- *  - Synchronized masked text reveals, dietary badge, pagination & background hues
- *  - Non-modal FLIP dish-focus zoom with 14 dish-mapped flying Indian spice sprites
- *    and smooth exact-state reverse animations (Escape, Back button, or scrim click)
+ * Refinements:
+ *  - GPU-only 2-layer opacity background crossfade (no CSS-var gradient repaint!)
+ *  - Dual-layer zero-blank cross-mask text swap (no empty headline gap!)
+ *  - Stronger cinematic dish-focus prominence (~48vh desktop plate) with warm golden lighting
+ *  - Organic curved culinary spice constellation radiating tightly around the right 180°
+ *    hemisphere on desktop (matching reference 00:06.333) & clean staggered 2-row constellation
+ *    directly on the cream linen beneath the plate on mobile!
  */
 export function createHeroController(refs, { updateDishAngles }) {
   const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,7 +31,7 @@ export function createHeroController(refs, { updateDishAngles }) {
 
   const state = {
     activeIndex: 0,
-    tableAngle: 0, // continuous degrees; dish i sits at spotlight when tableAngle ≡ -i*45 (mod 360)
+    tableAngle: 0,
     isFocused: false,
     isDragging: false,
   };
@@ -41,15 +40,10 @@ export function createHeroController(refs, { updateDishAngles }) {
   let textTl = null;
   let focusTl = null;
   let bgTween = null;
+  let bgFrontIsA = true;
   let lastOriginRect = null;
   let focusLocked = false;
-
-  // Apply initial dish lighting CSS variables
-  const initDish = HERO_DISHES[0];
-  refs.section.style.setProperty('--dv-cur-glow', initDish.bgGlow);
-  refs.section.style.setProperty('--dv-cur-top', initDish.bgTop);
-  refs.section.style.setProperty('--dv-cur-mid', initDish.bgMid);
-  refs.section.style.setProperty('--dv-cur-deep', initDish.bgDeep);
+  let activeGhosts = [];
 
   function setTableAngleImmediate(angle) {
     state.tableAngle = angle;
@@ -85,21 +79,47 @@ export function createHeroController(refs, { updateDishAngles }) {
     f.diet.setAttribute('aria-label', dLabel);
   }
 
+  /* Pure GPU opacity crossfade between two pre-painted background layers (zero repaint!) */
   function transitionBackground(dish) {
     if (bgTween) bgTween.kill();
-    bgTween = gsap.to(refs.section, {
-      '--dv-cur-glow': dish.bgGlow,
-      '--dv-cur-top': dish.bgTop,
-      '--dv-cur-mid': dish.bgMid,
-      '--dv-cur-deep': dish.bgDeep,
-      duration: prefersReduced() ? 0 : 0.65,
+    const front = bgFrontIsA ? refs.bgA : refs.bgB;
+    const back = bgFrontIsA ? refs.bgB : refs.bgA;
+    back.style.background = refs.makeBgGradient(dish);
+    back.style.zIndex = '0';
+    front.style.zIndex = '0';
+    // Put incoming layer on top with opacity 0 -> 1 while outgoing stays solid underneath!
+    refs.section.insertBefore(front, back);
+    bgFrontIsA = !bgFrontIsA;
+
+    if (prefersReduced()) {
+      gsap.set(back, { opacity: 1 });
+      gsap.set(front, { opacity: 0 });
+      return;
+    }
+
+    gsap.set(back, { opacity: 0 });
+    bgTween = gsap.to(back, {
+      opacity: 1,
+      duration: 0.62,
       ease: 'power2.out',
+      onComplete: () => {
+        gsap.set(front, { opacity: 0 });
+        bgTween = null;
+      },
     });
   }
 
-  function animateDishCopy(dish) {
+  function clearGhosts() {
+    activeGhosts.forEach((g) => g.remove());
+    activeGhosts = [];
+  }
+
+  /* Zero-blank simultaneous cross-mask text transition (old exits upward while new enters upward) */
+  function animateDishCopy(dish, dir = 1) {
     if (textTl) textTl.kill();
-    const targets = [
+    clearGhosts();
+
+    const maskEls = [
       refs.fields.index,
       refs.fields.category,
       refs.fields.title1,
@@ -110,39 +130,62 @@ export function createHeroController(refs, { updateDishAngles }) {
 
     if (prefersReduced()) {
       applyDishCopy(dish);
-      gsap.set(targets, { yPercent: 0, opacity: 1 });
+      gsap.set(maskEls, { yPercent: 0, opacity: 1 });
       return;
     }
 
-    textTl = gsap.timeline();
+    // Clone current outgoing text inside each overflow:hidden mask wrapper
+    const ghosts = maskEls.map((el) => {
+      const ghost = el.cloneNode(true);
+      ghost.removeAttribute('data-field');
+      ghost.classList.add('dv-mask-ghost');
+      ghost.setAttribute('aria-hidden', 'true');
+      el.parentElement.appendChild(ghost);
+      activeGhosts.push(ghost);
+      return ghost;
+    });
+
+    // Update live text immediately so screen readers & rapid clicks always see truth
+    applyDishCopy(dish);
+
+    const outY = dir >= 0 ? -104 : 104;
+    const inY = dir >= 0 ? 104 : -104;
+
+    textTl = gsap.timeline({
+      onComplete: () => {
+        clearGhosts();
+        textTl = null;
+      },
+    });
+
     textTl
-      .to(targets, {
-        yPercent: -108,
-        opacity: 0,
-        duration: 0.2,
-        stagger: 0.018,
-        ease: 'power2.in',
-      })
-      .add(() => applyDishCopy(dish))
       .fromTo(
-        targets,
-        { yPercent: 108, opacity: 0 },
+        ghosts,
+        { yPercent: 0, opacity: 1 },
+        {
+          yPercent: outY,
+          opacity: 0.15,
+          duration: 0.34,
+          stagger: 0.018,
+          ease: 'power2.inOut',
+        },
+        0
+      )
+      .fromTo(
+        maskEls,
+        { yPercent: inY, opacity: 0.2 },
         {
           yPercent: 0,
           opacity: 1,
           duration: 0.44,
-          stagger: 0.032,
+          stagger: 0.022,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
-        }
+        },
+        0.04
       );
   }
 
-  /**
-   * Rotate the table to a target dish index.
-   * @param {number} rawIndex
-   * @param {{ mode?: 'shortest' | 'next' | 'prev' | 'snap', targetAngle?: number, immediate?: boolean }} [opts]
-   */
   function goToDish(rawIndex, opts = {}) {
     const idx = wrapIndex(rawIndex);
     const mode = opts.mode || 'shortest';
@@ -160,6 +203,7 @@ export function createHeroController(refs, { updateDishAngles }) {
       targetAngle = state.tableAngle + shortestDelta(state.tableAngle, canonical);
     }
 
+    const dir = targetAngle <= state.tableAngle ? 1 : -1;
     state.activeIndex = idx;
     updateStaticMarkers(idx);
 
@@ -167,7 +211,7 @@ export function createHeroController(refs, { updateDishAngles }) {
     if (dishChanged || mode === 'snap') {
       transitionBackground(dish);
       if (dishChanged) {
-        animateDishCopy(dish);
+        animateDishCopy(dish, dir);
       }
     }
 
@@ -180,15 +224,13 @@ export function createHeroController(refs, { updateDishAngles }) {
 
     const proxy = { angle: state.tableAngle };
     const dist = Math.abs(targetAngle - state.tableAngle);
-    const dur = Math.min(0.92, Math.max(0.44, 0.56 + (dist / 180) * 0.28));
+    const dur = Math.min(0.88, Math.max(0.46, 0.56 + (dist / 180) * 0.24));
 
     rotTween = gsap.to(proxy, {
       angle: targetAngle,
       duration: dur,
       ease: mode === 'snap' ? 'power3.out' : 'power3.inOut',
-      onUpdate: () => {
-        setTableAngleImmediate(proxy.angle);
-      },
+      onUpdate: () => setTableAngleImmediate(proxy.angle),
       onComplete: () => {
         state.tableAngle = targetAngle;
         rotTween = null;
@@ -206,68 +248,121 @@ export function createHeroController(refs, { updateDishAngles }) {
     goToDish(state.activeIndex - 1, { mode: 'prev' });
   }
 
-  /* ================= DISH FOCUS & FLYING INGREDIENTS ================= */
+  /* ================= ORGANIC CONSTELLATION DISH-FOCUS LAYOUT ================= */
 
   function computeSpotlightLayout() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+
+    // Mobile (reference 00:06.333 phone pane!): plate centered mid-lower,
+    // spices fanned cleanly in a natural 2-row constellation RIGHT ON the warm linen beneath!
     if (isMobile()) {
-      const plateSize = Math.min(vw * 0.58, vh * 0.27, 240);
+      const plateSize = Math.min(vw * 0.52, vh * 0.23, 206);
+      const cx = vw * 0.5;
+      const cy = vh * 0.575;
+      const presets = {
+        3: [
+          { x: cx - 102, y: vh * 0.77, rot: -14, scale: 0.96, labelPos: 'bottom' },
+          { x: cx, y: vh * 0.805, rot: 8, scale: 1.02, labelPos: 'bottom' },
+          { x: cx + 102, y: vh * 0.77, rot: 14, scale: 0.96, labelPos: 'bottom' },
+        ],
+        5: [
+          { x: cx - 122, y: vh * 0.76, rot: -14, scale: 0.92, labelPos: 'bottom' },
+          { x: cx, y: vh * 0.765, rot: 6, scale: 0.92, labelPos: 'bottom' },
+          { x: cx + 122, y: vh * 0.76, rot: 14, scale: 0.92, labelPos: 'bottom' },
+          { x: cx - 64, y: vh * 0.855, rot: -10, scale: 0.92, labelPos: 'bottom' },
+          { x: cx + 64, y: vh * 0.855, rot: 10, scale: 0.92, labelPos: 'bottom' },
+        ],
+      };
       return {
-        cx: vw * 0.5,
-        cy: vh * 0.725,
+        cx,
+        cy,
         plateSize,
+        halfW: 31,
         slots: (count) => {
-          const span = Math.min(vw - 92, 316);
-          return Array.from({ length: count }, (_, i) => {
-            const frac = count === 1 ? 0.5 : i / (count - 1);
-            const x = vw * 0.5 - span * 0.5 + frac * span;
-            const arch = Math.sin(frac * Math.PI) * 28;
-            const y = vh * 0.505 - arch;
-            return { x, y, rot: (frac - 0.5) * 18 };
-          });
+          if (presets[count]) return presets[count];
+          return Array.from({ length: count }, (_, i) => ({
+            x: cx + (i - (count - 1) / 2) * 76,
+            y: vh * 0.81,
+            rot: (i % 2 === 0 ? -1 : 1) * 10,
+            scale: 0.94,
+            labelPos: 'bottom',
+          }));
         },
       };
     }
 
+    // Tablet portrait (768x1024)
     if (isCompact()) {
-      const plateSize = Math.min(vw * 0.36, 290);
+      const plateSize = Math.min(vw * 0.39, 305);
+      const cx = vw * 0.36;
+      const cy = vh * 0.695;
+      const presets = {
+        3: [
+          { x: cx + plateSize * 0.78, y: cy - 115, rot: -14, scale: 1.04, labelPos: 'right' },
+          { x: cx + plateSize * 0.92, y: cy + 2, rot: 12, scale: 0.98, labelPos: 'right' },
+          { x: cx + plateSize * 0.76, y: cy + 116, rot: -8, scale: 1.0, labelPos: 'right' },
+        ],
+        5: [
+          { x: cx + plateSize * 0.56, y: cy - 182, rot: -18, scale: 0.98, labelPos: 'right' },
+          { x: cx + plateSize * 0.90, y: cy - 92, rot: 14, scale: 0.94, labelPos: 'right' },
+          { x: cx + plateSize * 0.96, y: cy + 4, rot: -10, scale: 1.02, labelPos: 'right' },
+          { x: cx + plateSize * 0.86, y: cy + 98, rot: 16, scale: 0.92, labelPos: 'right' },
+          { x: cx + plateSize * 0.52, y: cy + 168, rot: -12, scale: 0.94, labelPos: 'right' },
+        ],
+      };
       return {
-        cx: vw * 0.44,
-        cy: vh * 0.70,
+        cx,
+        cy,
         plateSize,
-        slots: (count) =>
-          Array.from({ length: count }, (_, i) => {
-            const frac = count === 1 ? 0.5 : i / (count - 1);
-            return {
-              x: vw * 0.76 + Math.sin(frac * Math.PI) * 28,
-              y: vh * 0.52 + frac * (vh * 0.32),
-              rot: (i % 2 === 0 ? -1 : 1) * (10 + i * 3),
-            };
-          }),
+        halfW: 42,
+        slots: (count) => presets[count] || presets[5].slice(0, count),
       };
     }
 
-    // Desktop reference choreography: dish zooms gracefully toward center-right,
-    // spices radiate outward in a crisp fanned vertical arc on the right side!
-    const plateSize = Math.min(vh * 0.47, vw * 0.29, 430);
-    const cx = vw * 0.565;
-    const cy = vh * 0.54;
-    const rx = Math.min(vw * 0.225, 340);
-    const spanY = Math.min(vh * 0.50, 410);
+    // Desktop (reference 00:06.333 organic radial constellation outside the painted halo!)
+    const plateSize = Math.min(vh * 0.50, vw * 0.315, 456);
+    const cx = vw * 0.555;
+    const cy = vh * 0.545;
+    const rBase = plateSize * 0.5;
+
+    const presets = {
+      3: [
+        { x: cx + rBase * 1.02, y: cy - rBase * 1.08, rot: -18, scale: 1.08, labelPos: 'right' },
+        { x: cx + rBase * 1.54, y: cy + rBase * 0.02, rot: 14, scale: 1.14, labelPos: 'right' },
+        { x: cx + rBase * 0.98, y: cy + rBase * 1.10, rot: -10, scale: 0.96, labelPos: 'right' },
+      ],
+      5: [
+        { x: cx + rBase * 0.78, y: cy - rBase * 1.24, rot: -20, scale: 0.98, labelPos: 'right' },
+        { x: cx + rBase * 1.38, y: cy - rBase * 0.72, rot: 15, scale: 1.10, labelPos: 'right' },
+        { x: cx + rBase * 1.62, y: cy + rBase * 0.12, rot: -8, scale: 1.00, labelPos: 'right' },
+        { x: cx + rBase * 1.34, y: cy + rBase * 0.92, rot: 16, scale: 1.06, labelPos: 'right' },
+        { x: cx + rBase * 0.74, y: cy + rBase * 1.30, rot: -12, scale: 0.94, labelPos: 'right' },
+      ],
+    };
+
     return {
       cx,
       cy,
       plateSize,
-      slots: (count) =>
-        Array.from({ length: count }, (_, i) => {
-          const frac = count === 1 ? 0.5 : i / (count - 1);
-          const ang = -0.82 + frac * 1.64; // fanned arc around right hemisphere
-          const x = cx + Math.cos(ang) * (plateSize * 0.52 + rx * 0.54);
-          const y = cy + (frac - 0.5) * spanY;
-          return { x, y, rot: (i % 2 === 0 ? -1 : 1) * (8 + (i % 3) * 7) };
-        }),
+      halfW: 56,
+      slots: (count) => {
+        const chosen = presets[count] || presets[5].slice(0, count);
+        // Clamp right edge safely so label pills never clip outside viewport
+        const maxX = vw - 220;
+        return chosen.map((p) => ({
+          ...p,
+          x: Math.min(p.x, maxX),
+          y: Math.max(110, Math.min(vh - 96, p.y)),
+        }));
+      },
     };
+  }
+
+  function applyLabelPos(slot, pos) {
+    slot.classList.remove('dv-ing-item--label-bottom', 'dv-ing-item--label-top');
+    if (pos === 'bottom') slot.classList.add('dv-ing-item--label-bottom');
+    else if (pos === 'top') slot.classList.add('dv-ing-item--label-top');
   }
 
   function openFocus() {
@@ -275,7 +370,6 @@ export function createHeroController(refs, { updateDishAngles }) {
     if (rotTween) {
       rotTween.kill();
       rotTween = null;
-      // Snap cleanly to active dish slot before measuring FLIP origin rect
       const canonical = -state.activeIndex * STEP_DEG;
       setTableAngleImmediate(state.tableAngle + shortestDelta(state.tableAngle, canonical));
     }
@@ -292,18 +386,15 @@ export function createHeroController(refs, { updateDishAngles }) {
     refs.fields.ctaLabel.textContent = 'CLOSE VIEW';
     refs.fields.ctaArrow.textContent = '×';
 
-    // Populate dedicated spotlight plate & halo
     refs.focusPlate.src = dish.imageLg;
     refs.focusPlate.alt = dish.fullName;
     refs.focusHalo.style.filter = dish.haloFilter;
 
-    // Layout geometry
     const layout = computeSpotlightLayout();
     const ox = originRect.left + originRect.width * 0.5;
     const oy = originRect.top + originRect.height * 0.5;
     const startScale = originRect.width / layout.plateSize;
 
-    // Configure mapped Indian spice sprite slots
     const mapped = dish.ingredients.slice(0, 6);
     const targets = layout.slots(mapped.length);
     refs.ingSlots.forEach((slot, i) => {
@@ -317,40 +408,16 @@ export function createHeroController(refs, { updateDishAngles }) {
         label.textContent = meta.label;
         slot.dataset.activeIng = key;
         slot.style.display = 'flex';
+        applyLabelPos(slot, targets[i].labelPos);
       } else {
         slot.dataset.activeIng = '';
         slot.style.display = 'none';
       }
     });
 
-    // Configure crisp ink leader lines connecting plate rim to each spice
-    refs.lineSlots.forEach((line, i) => {
-      if (i < mapped.length) {
-        const t = targets[i];
-        const dx = t.x - layout.cx;
-        const dy = t.y - layout.cy;
-        const d = Math.hypot(dx, dy) || 1;
-        const x1 = layout.cx + (dx / d) * (layout.plateSize * 0.49);
-        const y1 = layout.cy + (dy / d) * (layout.plateSize * 0.49);
-        const x2 = t.x - (dx / d) * (isMobile() ? 26 : 48);
-        const y2 = t.y - (dy / d) * (isMobile() ? 28 : 26);
-        line.setAttribute('x1', String(Math.round(x1)));
-        line.setAttribute('y1', String(Math.round(y1)));
-        line.setAttribute('x2', String(Math.round(x2)));
-        line.setAttribute('y2', String(Math.round(y2)));
-        const len = Math.max(20, Math.hypot(x2 - x1, y2 - y1));
-        line.style.strokeDasharray = `${len}`;
-        line.style.strokeDashoffset = `${len}`;
-        line.style.display = 'block';
-      } else {
-        line.style.display = 'none';
-      }
-    });
-
     refs.focusStage.classList.add('dv-focus-stage--active');
     refs.focusStage.setAttribute('aria-hidden', 'false');
 
-    // Size & center spotlight wrapper at destination coordinates, then animate from FLIP origin offset
     gsap.set(refs.focusPlateWrap, {
       width: layout.plateSize,
       height: layout.plateSize,
@@ -364,7 +431,6 @@ export function createHeroController(refs, { updateDishAngles }) {
 
     const otherNodes = refs.dishNodes.filter((_, i) => i !== state.activeIndex);
     const activeSlots = refs.ingSlots.slice(0, mapped.length);
-    const activeLines = refs.lineSlots.slice(0, mapped.length);
 
     if (focusTl) focusTl.kill();
 
@@ -375,23 +441,22 @@ export function createHeroController(refs, { updateDishAngles }) {
       gsap.set(refs.focusPlateWrap, { x: 0, y: 0, scale: 1 });
       activeSlots.forEach((slot, i) => {
         const t = targets[i];
-        gsap.set(slot, { x: t.x - (isMobile() ? 34 : isCompact() ? 39 : 48), y: t.y - 48, scale: 1, opacity: 1 });
+        gsap.set(slot, { x: t.x - layout.halfW, y: t.y - layout.halfW, scale: t.scale, opacity: 1 });
         gsap.set(slot.querySelector('.dv-ing-item__img'), { rotation: t.rot });
       });
-      activeLines.forEach((line) => gsap.set(line, { strokeDashoffset: 0 }));
       return;
     }
 
     focusTl = gsap.timeline();
     focusTl
       .set(activeNode, { opacity: 0 }, 0)
-      .to(refs.scrim, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
+      .to(refs.scrim, { opacity: 1, duration: 0.44, ease: 'power2.out' }, 0)
       .to(
         otherNodes,
         {
           opacity: 0,
-          scale: 0.86,
-          duration: 0.36,
+          scale: 0.80,
+          duration: 0.34,
           stagger: 0.02,
           ease: 'power2.in',
         },
@@ -403,56 +468,59 @@ export function createHeroController(refs, { updateDishAngles }) {
           x: 0,
           y: 0,
           scale: 1,
-          duration: 0.68,
+          duration: 0.66,
           ease: 'power3.inOut',
         },
-        0.04
+        0.02
       );
 
-    // Staggered ingredient burst radiating outward from UNDER the focused plate!
-    // Rotate only the sprite image so every callout label pill remains razor-sharp horizontal!
+    // Curved organic spice trajectories (different x vs y easing creates authentic swept arc!)
     activeSlots.forEach((slot, i) => {
       const t = targets[i];
       const imgEl = slot.querySelector('.dv-ing-item__img');
-      const halfW = isMobile() ? 34 : isCompact() ? 39 : 48;
+      const startX = layout.cx - layout.halfW;
+      const startY = layout.cy - layout.halfW;
+      const endX = t.x - layout.halfW;
+      const endY = t.y - layout.halfW;
+      const delay = 0.24 + i * 0.055;
+
+      // X sweeps smoothly outward while Y curves slightly with soft overshoot -> authentic arc!
       focusTl.fromTo(
         slot,
+        { x: startX, y: startY, scale: 0.28, opacity: 0 },
         {
-          x: layout.cx - halfW,
-          y: layout.cy - halfW,
-          scale: 0.25,
-          rotation: 0,
-          opacity: 0,
+          x: endX,
+          duration: 0.64,
+          ease: i % 2 === 0 ? 'power3.out' : 'back.out(1.08)',
         },
+        delay
+      );
+      focusTl.to(
+        slot,
         {
-          x: t.x - halfW,
-          y: t.y - halfW,
-          scale: 1,
-          rotation: 0,
+          y: endY,
+          duration: 0.68,
+          ease: 'back.out(1.24)',
+        },
+        delay
+      );
+      focusTl.to(
+        slot,
+        {
+          scale: t.scale,
           opacity: 1,
-          duration: 0.62,
-          ease: 'back.out(1.22)',
+          duration: 0.48,
+          ease: 'power2.out',
         },
-        0.30 + i * 0.058
+        delay
       );
       focusTl.fromTo(
         imgEl,
-        { rotation: (i % 2 === 0 ? -1 : 1) * 42 },
-        { rotation: t.rot, duration: 0.62, ease: 'back.out(1.22)' },
-        0.30 + i * 0.058
+        { rotation: (i % 2 === 0 ? -1 : 1) * 52 },
+        { rotation: t.rot, duration: 0.66, ease: 'power3.out' },
+        delay
       );
     });
-
-    focusTl.to(
-      activeLines,
-      {
-        strokeDashoffset: 0,
-        duration: 0.4,
-        stagger: 0.05,
-        ease: 'power2.out',
-      },
-      0.42
-    );
   }
 
   function closeFocus() {
@@ -470,17 +538,17 @@ export function createHeroController(refs, { updateDishAngles }) {
     const dx = destRect.left + destRect.width * 0.5 - layout.cx;
     const dy = destRect.top + destRect.height * 0.5 - layout.cy;
     const endScale = (destRect.width || lastOriginRect?.width || layout.plateSize * 0.7) / layout.plateSize;
-
     const activeSlots = refs.ingSlots.slice(0, mappedCount);
-    const activeLines = refs.lineSlots.slice(0, mappedCount);
-    const halfW = isMobile() ? 34 : isCompact() ? 39 : 48;
 
     refs.section.classList.remove('dv-hero--focused');
     refs.ctaBtn.setAttribute('aria-expanded', 'false');
     refs.fields.ctaLabel.textContent = 'VIEW THE DISH';
     refs.fields.ctaArrow.textContent = '→';
 
-    if (focusTl) focusTl.kill();
+    if (focusTl) {
+      focusTl.kill();
+      focusTl = null;
+    }
 
     const finalize = () => {
       state.isFocused = false;
@@ -498,16 +566,15 @@ export function createHeroController(refs, { updateDishAngles }) {
 
     focusTl = gsap.timeline({ onComplete: finalize });
     focusTl
-      .to(activeLines, { opacity: 0, duration: 0.16, ease: 'power1.in' }, 0)
       .to(
         activeSlots,
         {
-          x: layout.cx - halfW,
-          y: layout.cy - halfW,
+          x: layout.cx - layout.halfW,
+          y: layout.cy - layout.halfW,
           scale: 0.25,
           opacity: 0,
-          duration: 0.30,
-          stagger: { each: 0.03, from: 'end' },
+          duration: 0.28,
+          stagger: { each: 0.025, from: 'end' },
           ease: 'power2.in',
         },
         0
@@ -518,24 +585,23 @@ export function createHeroController(refs, { updateDishAngles }) {
           x: dx,
           y: dy,
           scale: endScale,
-          duration: 0.56,
+          duration: 0.54,
           ease: 'power3.inOut',
         },
-        0.10
+        0.08
       )
-      .to(refs.scrim, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 0.14)
+      .to(refs.scrim, { opacity: 0, duration: 0.40, ease: 'power2.out' }, 0.12)
       .to(
         otherNodes,
         {
           opacity: 1,
           scale: 1,
-          duration: 0.40,
-          stagger: 0.025,
+          duration: 0.38,
+          stagger: 0.022,
           ease: 'power2.out',
         },
-        0.26
-      )
-      .set(activeLines, { opacity: 1 });
+        0.22
+      );
   }
 
   /* ================= ANGULAR DRAG + CLICK DISCRIMINATION ================= */
@@ -596,7 +662,7 @@ export function createHeroController(refs, { updateDishAngles }) {
 
     const now = performance.now();
     const dt = Math.max(1, now - prevTime);
-    const instVel = (nextAngle - prevAngle) / dt; // deg per ms
+    const instVel = (nextAngle - prevAngle) / dt;
     velocity = velocity * 0.6 + instVel * 0.4;
     prevAngle = nextAngle;
     prevTime = now;
@@ -622,8 +688,6 @@ export function createHeroController(refs, { updateDishAngles }) {
     }
   }
 
-  /* ================= CLICK & KEYBOARD HANDLERS ================= */
-
   function onSectionClick(e) {
     const actionBtn = e.target.closest('[data-hero-action]');
     if (actionBtn) {
@@ -646,12 +710,7 @@ export function createHeroController(refs, { updateDishAngles }) {
       return;
     }
 
-    if (e.target === refs.scrim) {
-      closeFocus();
-      return;
-    }
-
-    if (e.target.closest('[data-focus-plate-wrap]')) {
+    if (e.target === refs.scrim || e.target.closest('[data-focus-plate-wrap]')) {
       closeFocus();
       return;
     }
@@ -696,12 +755,10 @@ export function createHeroController(refs, { updateDishAngles }) {
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       if (state.isFocused) {
-        // Re-align focused spotlight cleanly after viewport resize without freezing state
         const dish = HERO_DISHES[state.activeIndex];
         const layout = computeSpotlightLayout();
         const mapped = dish.ingredients.slice(0, 6);
         const targets = layout.slots(mapped.length);
-        const halfW = isMobile() ? 34 : isCompact() ? 39 : 48;
         gsap.set(refs.focusPlateWrap, {
           width: layout.plateSize,
           height: layout.plateSize,
@@ -713,19 +770,9 @@ export function createHeroController(refs, { updateDishAngles }) {
         });
         refs.ingSlots.slice(0, mapped.length).forEach((slot, i) => {
           const t = targets[i];
-          gsap.set(slot, { x: t.x - halfW, y: t.y - halfW, rotation: 0, scale: 1, opacity: 1 });
+          applyLabelPos(slot, t.labelPos);
+          gsap.set(slot, { x: t.x - layout.halfW, y: t.y - layout.halfW, scale: t.scale, opacity: 1 });
           gsap.set(slot.querySelector('.dv-ing-item__img'), { rotation: t.rot });
-        });
-        refs.lineSlots.slice(0, mapped.length).forEach((line, i) => {
-          const t = targets[i];
-          const dx = t.x - layout.cx;
-          const dy = t.y - layout.cy;
-          const d = Math.hypot(dx, dy) || 1;
-          line.setAttribute('x1', String(Math.round(layout.cx + (dx / d) * (layout.plateSize * 0.49))));
-          line.setAttribute('y1', String(Math.round(layout.cy + (dy / d) * (layout.plateSize * 0.49))));
-          line.setAttribute('x2', String(Math.round(t.x - (dx / d) * (isMobile() ? 26 : 48))));
-          line.setAttribute('y2', String(Math.round(t.y - (dy / d) * (isMobile() ? 28 : 26))));
-          gsap.set(line, { strokeDashoffset: 0, opacity: 1 });
         });
       }
     }, 80);
@@ -740,6 +787,7 @@ export function createHeroController(refs, { updateDishAngles }) {
   window.addEventListener('resize', onResize);
 
   function destroy() {
+    clearGhosts();
     if (rotTween) rotTween.kill();
     if (textTl) textTl.kill();
     if (focusTl) focusTl.kill();

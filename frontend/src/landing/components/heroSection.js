@@ -3,7 +3,9 @@ import { HERO_ASSETS, HERO_DISHES, INITIAL_DISH_INDEX } from '../data/heroDishes
 
 /**
  * Builds the Hero Rotating Table DOM once (zero DOM reconstruction during interaction).
- * Returns structured refs for heroController.js and heroEntrance.js.
+ * Phase 1B.1:
+ *  - Two GPU crossfade background layers (eliminates CSS-var gradient repaints)
+ *  - Clean organic spice layer with sleek horizontal pill tags (no spider-web lines)
  */
 export function createHeroSection() {
   const activeDish = HERO_DISHES[INITIAL_DISH_INDEX];
@@ -68,7 +70,6 @@ export function createHeroSection() {
       </div>`;
   }).join('');
 
-  // Reusable 6-slot flying ingredient layer (no DOM thrashing on dish focus!)
   const ingSlotsHtml = Array.from(
     { length: 6 },
     (_, i) => `
@@ -78,12 +79,12 @@ export function createHeroSection() {
       </div>`
   ).join('');
 
-  const lineSlotsHtml = Array.from(
-    { length: 6 },
-    (_, i) => `<line class="dv-ing-line" data-line-slot="${i}" x1="0" y1="0" x2="0" y2="0" />`
-  ).join('');
+  const makeBgGradient = (d) =>
+    `radial-gradient(ellipse 46% 52% at 32% 31%, ${d.bgGlow} 0%, rgba(112, 47, 20, 0.58) 48%, rgba(75, 27, 9, 0) 100%), radial-gradient(circle at 12% 16%, ${d.bgTop} 0%, ${d.bgMid} 40%, ${d.bgDeep} 100%)`;
 
   section.innerHTML = `
+    <div class="dv-hero__bg" data-bg-a style="background: ${makeBgGradient(activeDish)}; opacity: 1;"></div>
+    <div class="dv-hero__bg" data-bg-b style="opacity: 0;"></div>
     <div class="dv-focus-scrim" data-focus-scrim aria-hidden="true"></div>
 
     <div class="dv-hero__info" data-hero-info>
@@ -149,7 +150,7 @@ export function createHeroSection() {
             <circle cx="500" cy="500" r="218" fill="none" stroke="rgba(96, 62, 38, 0.13)" stroke-width="1.2"/>
             <circle cx="500" cy="500" r="154" fill="none" stroke="rgba(96, 62, 38, 0.11)" stroke-width="1.2"/>
             <text
-              fill="rgba(92, 58, 36, 0.25)"
+              fill="rgba(92, 58, 36, 0.24)"
               font-family="Anton, Archivo, Arial, sans-serif"
               font-size="36"
               letter-spacing="4"
@@ -165,7 +166,6 @@ export function createHeroSection() {
     </div>
 
     <div class="dv-focus-stage" data-focus-stage aria-hidden="true">
-      <svg class="dv-focus-lines" data-focus-lines aria-hidden="true">${lineSlotsHtml}</svg>
       <div class="dv-focus-ingredients" data-focus-ingredients>${ingSlotsHtml}</div>
       <div class="dv-focus-plate-wrap" data-focus-plate-wrap>
         <img class="dv-focus-halo" data-focus-halo src="${HERO_ASSETS.brushHalo}" alt="" width="800" height="800" decoding="async" draggable="false" />
@@ -237,6 +237,9 @@ export function createHeroSection() {
   const refs = {
     section,
     ticker,
+    bgA: section.querySelector('[data-bg-a]'),
+    bgB: section.querySelector('[data-bg-b]'),
+    makeBgGradient,
     scrim: section.querySelector('[data-focus-scrim]'),
     tableAnchor: section.querySelector('[data-hero-table-anchor]'),
     table: section.querySelector('[data-hero-table]'),
@@ -248,9 +251,7 @@ export function createHeroSection() {
     focusPlateWrap: section.querySelector('[data-focus-plate-wrap]'),
     focusPlate: section.querySelector('[data-focus-plate]'),
     focusHalo: section.querySelector('[data-focus-halo]'),
-    focusLines: section.querySelector('[data-focus-lines]'),
     ingSlots: [...section.querySelectorAll('[data-ing-slot]')],
-    lineSlots: [...section.querySelectorAll('[data-line-slot]')],
     fields: {
       index: section.querySelector('[data-field="index"]'),
       category: section.querySelector('[data-field="category"]'),
