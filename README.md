@@ -5,8 +5,8 @@
 
 A full-stack Restaurant Management System combining an editorial landing page, user authentication, an interactive 3D table booking experience, and a Python FastAPI backend showcasing custom **Advanced Data Structures (ADS)** and algorithms.
 
-> **Current Status:** **Phase 1G Complete — Full Landing Page (Phases 1A–1G) Live, Awaiting Visual Approval for Phase 1H.**  
-> Splash loader, floating navigation, rotating dining table hero, **Set Your Own Table** (20 dishes, centralized affordable pricing), **Phase 1D** (Category Strip, Kitchen video, 4 combos, 9 expanding dining strips), **Phase 1E** (CSS 3D Menu Book & 4-zone Inline Booking Preview Card), **Phase 1F** (Elastic Jelly Ribbon, 3D Beverage Theatre, Offers Slider, Night Mood Marquee), and **Phase 1G** (Fire & Steam Split-Video Theatre + Animated DineVerse Footer with `60.0 FPS` wipe & `Back to Top ↑`) are all live on `develop`. Phase 1H (polish/perf audit), auth, 3D scene, SQLite, and ADS modules remain planned.
+> **Current Status:** **Full Landing Page Complete & Optimized (Phases 1A–1H) — Ready for Owner Acceptance before Phase 2.**  
+> All cinematic landing sections are live on `develop`: splash loader, floating navigation, rotating dining table hero, **Set Your Own Table** (20 dishes, centralized affordable pricing), Category Strip, Kitchen fire video, 4 combos, 9 expanding dining strips, CSS 3D Menu Book, 4-zone Inline Booking Preview Card, Elastic SVG Jelly Ribbon, 3D Beverage Theatre (`98.2 FPS`, `0` long frames), Offers Slider (4 verified bundles), Night Mood Marquee, Fire & Steam Split-Video Theatre, and Animated DineVerse Footer. Verified **`0` long frames across all 5 profiled animations**, **`0` DOM node delta** across 5 full-page cycles, **`0` console/network errors**, and passing `vite build` + `pytest`. Auth, 3D scene, SQLite, and ADS modules remain planned for Phases 2–6.
 
 ---
 

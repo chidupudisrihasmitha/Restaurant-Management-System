@@ -51,8 +51,12 @@ export function createBeverageReelSection() {
       </article>`
   ).join('');
 
+  const aurasHtml = BEVERAGES.map(
+    (b, i) => `<div class="dv-reel__aura" data-aura-idx="${i}" style="background:radial-gradient(circle at 50% 56%, ${b.aura} 0%, transparent 62%);opacity:${i === 0 ? 1 : 0};" aria-hidden="true"></div>`
+  ).join('');
+
   section.innerHTML = `
-    <div class="dv-reel__aura" data-reel-aura aria-hidden="true"></div>
+    ${aurasHtml}
     <div class="dv-reel__pin" data-reel-pin>
       <div class="dv-reel__headline-wrap">
         <span class="dv-reel__eyebrow">ZERO-PROOF BAR · SIGNATURE COOLERS</span>
@@ -82,7 +86,7 @@ export function createBeverageReelSection() {
   const barEl = section.querySelector('[data-reel-bar]');
   const countEl = section.querySelector('[data-reel-count]');
   const prefixEl = section.querySelector('[data-reel-prefix]');
-  const auraEl = section.querySelector('[data-reel-aura]');
+  const auraLayers = [...section.querySelectorAll('[data-aura-idx]')];
   const cardEls = [...section.querySelectorAll('.dv-drink-card')];
 
   let activeIndex = 0;
@@ -102,10 +106,9 @@ export function createBeverageReelSection() {
       if (countEl) {
         countEl.textContent = `${String(clamped + 1).padStart(2, '0')} / ${String(BEVERAGES.length).padStart(2, '0')}`;
       }
-      if (auraEl) {
-        auraEl.style.background = `radial-gradient(circle at 50% 56%, ${BEVERAGES[clamped].aura} 0%, transparent 62%)`;
-        auraEl.style.opacity = '1';
-      }
+      auraLayers.forEach((layer, i) => {
+        layer.style.opacity = i === clamped ? '1' : '0';
+      });
       const nextPref = Math.min(REEL_HEADLINE_PREFIXES.length - 1, Math.floor((clamped / BEVERAGES.length) * REEL_HEADLINE_PREFIXES.length));
       if (nextPref !== prefixIdx && prefixEl) {
         prefixIdx = nextPref;
@@ -118,30 +121,27 @@ export function createBeverageReelSection() {
     }
   }
 
-  // Initial aura
-  if (auraEl) {
-    auraEl.style.background = `radial-gradient(circle at 50% 56%, ${BEVERAGES[0].aura} 0%, transparent 62%)`;
-    auraEl.style.opacity = '1';
-  }
-
   // Desktop pinned horizontal scroll via gsap.matchMedia (auto teardown on mobile!)
+  // Caches maxX on setup & refresh so onUpdate performs ZERO layout reads per frame!
   const mm = gsap.matchMedia();
   mm.add('(min-width: 781px) and (prefers-reduced-motion: no-preference)', () => {
-    const getMaxX = () => Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth + 64);
+    let cachedMaxX = Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth + 64);
+    const updateMaxX = () => {
+      cachedMaxX = Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth + 64);
+    };
 
     scrollTrigger = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: () => `+=${Math.max(900, Math.round(getMaxX() * 1.15))}`,
+      end: () => `+=${Math.max(900, Math.round(cachedMaxX * 1.15))}`,
       pin: pinEl,
       scrub: 0.45,
       invalidateOnRefresh: true,
       anticipatePin: 1,
+      onRefreshInit: updateMaxX,
       onUpdate: (self) => {
         const p = self.progress;
-        const maxX = getMaxX();
-        const bank = Math.max(-4, Math.min(4, self.getVelocity() * -0.0014));
-        trackEl.style.transform = `translate3d(${(-p * maxX).toFixed(1)}px, 0, 0) skewX(${bank.toFixed(2)}deg)`;
+        trackEl.style.transform = `translate3d(${(-p * cachedMaxX).toFixed(1)}px, 0, 0)`;
         const idx = Math.min(BEVERAGES.length - 1, Math.round(p * (BEVERAGES.length - 1)));
         applyActive(idx, p);
       },
