@@ -2,7 +2,7 @@
 
 **Project:** `DineVerse` — Immersive 3D Dining and Smart Restaurant Management System *(temporary configurable identity)*  
 **Course:** Advanced Data Structures (ADS)  
-**Current Position:** **Phase 2.1 Burgundy Noir Diagonal Auth UI Complete — Awaiting Owner Visual Approval before Phase 3 (3D Restaurant Reconstruction).** Backend auth endpoints remain scheduled for **Phase 5**.
+**Current Position:** **Phases 2.2 & 2.3 Approved & Finalized on `develop` — Ready to Begin Phase 3 (3D Restaurant Reconstruction).**
 
 This is the single authoritative roadmap for the project. All earlier backend-first plans are retired.
 
@@ -34,7 +34,9 @@ This is the single authoritative roadmap for the project. All earlier backend-fi
 | **Phase 1G** | Fire & Steam split-video experience (Indian cooking) and animated DineVerse footer | Approved |
 | **Phase 1H** | Landing page comparison, responsiveness, and performance optimization (`0` long frames app-wide, `98.2 FPS` reel) | Complete — Ready for Final Acceptance |
 | **Phase 2** | Authentication module & SPA routing (`frontend/src/auth/`, validation, honest backend-pending contract) | Replaced visually in Phase 2.1 |
-| **Phase 2.1** | Burgundy Noir diagonal authentication redesign (sweeping GSAP diagonal geometry, underline inputs, `120 FPS`, zero blur/photos) | Complete (Awaiting Visual Approval) |
+| **Phase 2.1** | Burgundy Noir diagonal authentication redesign | Refined in Phase 2.2 |
+| **Phase 2.2** | Strict reference-fidelity `1.20×` diagonal CSS matrix geometry correction | Approved & Complete |
+| **Phase 2.3** | Real FastAPI + SQLAlchemy + SQLite + Alembic + Argon2id + PyJWT + HttpOnly cookie auth integration *(SMTP reset email delivery pending future config)* | Approved & Complete |
 | **Phase 3** | Realistic 3D restaurant reconstruction (`frontend/src/booking3d/` with Three.js & licensed GLB/HDRI assets — preserving reference architecture) | Planned (Next) |
 | **Phase 4** | Interactive 3D table booking (seat picking, floor plan overlay, reservation sheet, confirmation ticket) | Planned |
 | **Phase 5** | Python backend, SQLite persistence, and ADS algorithms (`data_structures/`, `algorithms/`, full REST API & tests) | Planned |
